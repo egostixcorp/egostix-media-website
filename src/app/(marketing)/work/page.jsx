@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import WorkSection from "@/components/sections/WorkSection";
 import { getProjects } from "@/data/work";
+import { getSiteConfig } from "@/data/siteConfig";
 import JsonLd from "@/components/global/JsonLd";
 
 export const dynamic = "force-dynamic";
@@ -38,13 +39,18 @@ const workCollectionSchema = {
 
 const WorkPage = () => {
   const publicProjects = getProjects();
+  const siteConfig = getSiteConfig();
 
   return (
     <main className="w-full px-6 py-24">
       <JsonLd data={workCollectionSchema} />
       <div className="mx-auto max-w-6xl space-y-16">
         {/* Render the Interactive Client Component */}
-        <WorkSection projects={publicProjects} />
+        <WorkSection
+          projects={publicProjects}
+          showWorkKpis={siteConfig.showWorkKpis}
+          showWorkTechTags={siteConfig.showWorkTechTags}
+        />
 
         {/* Bottom Call to Action (Shared Server-side Component) */}
         <section className="border-t border-neutral-200 pt-12">

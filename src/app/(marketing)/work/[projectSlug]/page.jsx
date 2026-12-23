@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Zap, Globe, ExternalLink } from "lucide-react";
 import { getAllProjects, getProjects } from "@/data/work";
+import { getSiteConfig } from "@/data/siteConfig";
 import JsonLd from "@/components/global/JsonLd";
 
 export const dynamic = "force-dynamic";
@@ -633,6 +634,7 @@ const MockupShell = ({ type, project, title }) => {
 
 const ProjectCaseStudy = ({ params }) => {
   const { projectSlug } = params;
+  const siteConfig = getSiteConfig();
   const allProjects = getAllProjects();
   const projectIndex = allProjects.findIndex((p) => p.slug === projectSlug);
   const project = allProjects[projectIndex];
@@ -735,31 +737,33 @@ const ProjectCaseStudy = ({ params }) => {
           />
         </div>
 
-        {/* Metrics Grid */}
-        <section className="bg-neutral-50 rounded-lg border border-neutral-200 p-6 md:p-8">
-          <div className="text-center md:text-left mb-6">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-neutral-500">
-              Key Metrics & Impact
-            </h3>
-          </div>
-          <div className="grid gap-6 grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200">
-            {project.metrics.map((metric, idx) => (
-              <div
-                key={idx}
-                className={`pt-6 sm:pt-0 sm:px-6 text-center ${
-                  idx === 0 ? "sm:pl-0" : ""
-                }`}
-              >
-                <div className="font-mono text-3xl tablet:text-4xl font-extrabold text-blue-600">
-                  {metric.value}
+        {/* Metrics Grid (Global Agency Toggle) */}
+        {siteConfig.showWorkKpis && project.metrics && project.metrics.length > 0 && (
+          <section className="bg-neutral-50 rounded-lg border border-neutral-200 p-6 md:p-8">
+            <div className="text-center md:text-left mb-6">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+                Key Metrics & Impact
+              </h3>
+            </div>
+            <div className="grid gap-6 grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200">
+              {project.metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className={`pt-6 sm:pt-0 sm:px-6 text-center ${
+                    idx === 0 ? "sm:pl-0" : ""
+                  }`}
+                >
+                  <div className="font-mono text-3xl tablet:text-4xl font-extrabold text-blue-600">
+                    {metric.value}
+                  </div>
+                  <div className="mt-2 text-xs font-inter text-neutral-600 font-medium">
+                    {metric.label}
+                  </div>
                 </div>
-                <div className="mt-2 text-xs font-inter text-neutral-600 font-medium">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Case Study Content */}
         <section className="space-y-12 font-inter text-neutral-700">

@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { sendContactAction } from "@/actions/contact";
 import { createClient } from "@/utils/supabase/client";
+import WorkDisplayToggleCard from "@/components/Dashboard/WorkDisplayToggleCard";
 
 export default function SystemSettingsTab() {
   const { currentUser, role, kanbanTasks, clients, activeClient } = useDashboard();
@@ -244,6 +245,16 @@ export default function SystemSettingsTab() {
           </div>
         </div>
       </div>
+
+      {/* Global Agency Work Display Toggle */}
+      <WorkDisplayToggleCard
+        onConfigChange={(cfg) =>
+          addLog(
+            `Global Work Display updated: KPIs = ${cfg.showWorkKpis ? "ON" : "OFF"}, Tech Badges = ${cfg.showWorkTechTags ? "ON" : "OFF"}`,
+            "success"
+          )
+        }
+      />
 
       {/* Grid: Section 1 (Team Directory) & Section 2 (Plan It & Sprint Infrastructure) */}
       <div className="grid gap-8 lg:grid-cols-2">

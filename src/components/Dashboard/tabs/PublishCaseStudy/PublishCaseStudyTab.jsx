@@ -41,6 +41,7 @@ import {
 } from "@/actions/work";
 import { createClientAccountAction } from "@/actions/clients";
 import { useDashboard } from "@/components/Dashboard/DashboardContext";
+import WorkDisplayToggleCard from "@/components/Dashboard/WorkDisplayToggleCard";
 
 const defaultFormData = {
   slug: "",
@@ -540,6 +541,9 @@ export default function PublishCaseStudyTab() {
           <p className="text-[11px] text-slate-500 dark:text-slate-400">Egostix Labs demonstration builds</p>
         </div>
       </div>
+
+      {/* Global Agency Work Display Toggle */}
+      <WorkDisplayToggleCard />
 
       {/* Filter and Search Toolbar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-neutral-50/80 dark:bg-slate-900/60 p-3 rounded-xl border border-neutral-200 dark:border-slate-800">

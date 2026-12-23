@@ -19,7 +19,10 @@ import {
 } from "lucide-react";
 import { services, getServiceBySlug } from "@/data/servicesData";
 import { getProjectBySlug } from "@/data/work";
+import { getSiteConfig } from "@/data/siteConfig";
 import JsonLd from "@/components/global/JsonLd";
+
+export const dynamic = "force-dynamic";
 
 interface ServicePageProps {
   params: {
@@ -75,6 +78,7 @@ export async function generateMetadata({
 
 export default function DedicatedServicePage({ params }: ServicePageProps) {
   const service = getServiceBySlug(params.serviceSlug);
+  const siteConfig = getSiteConfig();
 
   if (!service) {
     notFound();
@@ -433,12 +437,18 @@ export default function DedicatedServicePage({ params }: ServicePageProps) {
                   </div>
 
                   <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
-                    <div className="font-mono text-xs font-bold text-slate-900">
-                      {proj.metrics && proj.metrics[0]?.value}{" "}
-                      <span className="text-[10px] font-normal text-slate-500">
-                        {proj.metrics && proj.metrics[0]?.label}
+                    {siteConfig.showWorkKpis && proj.metrics && proj.metrics[0] ? (
+                      <div className="font-mono text-xs font-bold text-slate-900">
+                        {proj.metrics[0].value}{" "}
+                        <span className="text-[10px] font-normal text-slate-500">
+                          {proj.metrics[0].label}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        {proj.service}
                       </span>
-                    </div>
+                    )}
                     <Link
                       href={`/work/${proj.slug}`}
                       className="inline-flex items-center gap-1 font-mono text-xs font-bold text-blue-600 hover:text-blue-800 transition"

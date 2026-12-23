@@ -5,7 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, LayoutGrid, List } from "lucide-react";
 
-const WorkSection = ({ projects }) => {
+const WorkSection = ({
+  projects,
+  showWorkKpis = false,
+  showWorkTechTags = false,
+}) => {
   const [viewMode, setViewMode] = useState("grid"); // "grid" or "list"
   const [allProjects, setAllProjects] = useState(projects);
 
@@ -66,31 +70,35 @@ const WorkSection = ({ projects }) => {
             </p>
           </div>
 
-          {/* Metrics Banner */}
-          <div className="grid grid-cols-3 gap-1.5 border-y border-neutral-105 py-3 text-center">
-            {project.metrics.map((metric, idx) => (
-              <div key={idx} className="space-y-0.5">
-                <div className="font-mono text-base font-bold text-neutral-900">
-                  {metric.value}
+          {/* Metrics Banner (Global Agency Toggle) */}
+          {showWorkKpis && project.metrics && project.metrics.length > 0 && (
+            <div className="grid grid-cols-3 gap-1.5 border-y border-neutral-105 py-3 text-center">
+              {project.metrics.map((metric, idx) => (
+                <div key={idx} className="space-y-0.5">
+                  <div className="font-mono text-base font-bold text-neutral-900">
+                    {metric.value}
+                  </div>
+                  <div className="text-[9px] font-inter text-neutral-500 leading-tight">
+                    {metric.label}
+                  </div>
                 </div>
-                <div className="text-[9px] font-inter text-neutral-500 leading-tight">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
-          {/* Tech Tags */}
-          <div className="flex flex-wrap gap-1">
-            {project.tags.slice(0, 4).map((tag) => (
-              <span
-                key={tag}
-                className="rounded bg-neutral-50 border border-neutral-200 px-2 py-0.5 font-mono text-[9px] text-neutral-600"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {/* Tech Tags (Global Agency Toggle) */}
+          {showWorkTechTags && project.tags && project.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1">
+              {project.tags.slice(0, 4).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded bg-neutral-50 border border-neutral-200 px-2 py-0.5 font-mono text-[9px] text-neutral-600"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -148,35 +156,51 @@ const WorkSection = ({ projects }) => {
         </div>
 
         {/* Metrics, Tags & Link in horizontal row */}
-        <div className="grid gap-4 grid-cols-1 sm:grid-cols-[auto_1fr_auto] items-center border-t border-neutral-105 pt-4">
-          {/* Compact Metrics */}
-          <div className="flex items-center gap-4">
-            {project.metrics.slice(0, 2).map((metric, idx) => (
-              <div key={idx} className="space-y-0.5">
-                <div className="font-mono text-sm font-extrabold text-neutral-950">
-                  {metric.value}
+        <div
+          className={`grid gap-4 grid-cols-1 items-center border-t border-neutral-105 pt-4 ${
+            showWorkKpis && showWorkTechTags
+              ? "sm:grid-cols-[auto_1fr_auto]"
+              : showWorkKpis || showWorkTechTags
+              ? "sm:grid-cols-[1fr_auto]"
+              : "sm:grid-cols-1"
+          }`}
+        >
+          {/* Compact Metrics (Global Agency Toggle) */}
+          {showWorkKpis && project.metrics && project.metrics.length > 0 && (
+            <div className="flex items-center gap-4">
+              {project.metrics.slice(0, 2).map((metric, idx) => (
+                <div key={idx} className="space-y-0.5">
+                  <div className="font-mono text-sm font-extrabold text-neutral-950">
+                    {metric.value}
+                  </div>
+                  <div className="text-[8px] font-inter text-neutral-500">
+                    {metric.label}
+                  </div>
                 </div>
-                <div className="text-[8px] font-inter text-neutral-500">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
-          {/* Tech Tags */}
-          <div className="flex flex-wrap gap-1 justify-start sm:justify-center">
-            {project.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="rounded bg-neutral-50 border border-neutral-200 px-2 py-0.5 font-mono text-[9px] text-neutral-600"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {/* Tech Tags (Global Agency Toggle) */}
+          {showWorkTechTags && project.tags && project.tags.length > 0 && (
+            <div
+              className={`flex flex-wrap gap-1 justify-start ${
+                showWorkKpis ? "sm:justify-center" : ""
+              }`}
+            >
+              {project.tags.slice(0, 3).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded bg-neutral-50 border border-neutral-200 px-2 py-0.5 font-mono text-[9px] text-neutral-600"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
 
           {/* Action Link */}
-          <div>
+          <div className={!showWorkKpis && !showWorkTechTags ? "flex justify-end" : ""}>
             <Link
               href={`/work/${project.slug}`}
               className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-blue-600 hover:text-blue-750 transition-colors group/link"
