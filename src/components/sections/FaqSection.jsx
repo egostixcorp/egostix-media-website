@@ -1,39 +1,39 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const faqData = [
   {
     question: "How is Egostix Media different from a traditional agency?",
     answer:
-      "Traditional agencies rely on billable hours and manual labor, which often compresses iteration speed and inflates production cycles. Egostix Media is AI-native: we utilize rapid AI-assisted engineering and modular software frameworks to ship production-grade websites, internal admin tools, and automation systems in weeks instead of months.",
+      "Traditional agencies rely on billable hours and manual cycles that stretch simple projects across months. Egostix Media works in fixed-scope weekly sprints using modular Next.js and Supabase architecture to ship production websites, internal admin tools, and automations in 2 to 4 weeks.",
   },
   {
     question:
-      "What is an 'AI-Powered Business Website' and how does it benefit my business?",
+      "What is an AI-powered business website and how does it help operations?",
     answer:
-      "We do not build static brochure pages. An AI-Powered Business Website is an operational system designed to drive customer acquisition. It integrates context-aware AI chat assistants (trained on your business criteria), automated booking calendars, dynamic SEO generation tools, and direct webhooks linking incoming data straight into CRMs like HubSpot.",
+      "Instead of a static brochure site, we build a fast web engine that handles customer intake 24/7. It pairs sub-second Next.js page delivery with context-aware inquiry flows, booking calendars, technical SEO schemas, and direct CRM webhook synchronization.",
   },
   {
-    question: "What is your development and integration process?",
+    question: "What does your delivery process look like week by week?",
     answer:
-      "We operate under a strict, outcomes-driven workflow: Discover → Prototype → Integrate → Scale. We define the operational problem and constraints first, ship a functional prototype to test assumptions against real usage, integrate the final system into your CRM and data pipelines, and continuously optimize it using live analytics feedback.",
+      "Every build runs in four checkpoints: Discover (Days 1–3 audit and KPI scoping), Prototype (Days 4–10 interactive preview), Integrate (Days 11–18 database, WhatsApp, and payment connections), and Scale (Day 19+ production cutover and 30-day warranty).",
   },
   {
     question: "What technology stack do you use to engineer systems?",
     answer:
-      "We prioritize modern, robust, and repeatable technologies. Our primary web stack is Next.js, React.js, and TypeScript, styled with Tailwind CSS. Database operations and backends leverage Supabase (PostgreSQL), and we integrate models from OpenAI, Anthropic (Claude), and Codex for intelligence layers. For mobile apps, we deploy via Expo and React Native.",
+      "We standardize on Next.js, React, TypeScript, and Tailwind CSS on the frontend, Supabase PostgreSQL with Row-Level Security on the backend, and OpenAI or Anthropic models where workflow intelligence is required.",
   },
   {
-    question: "How do we collaborate, and do you offer long-term support?",
+    question: "Do we own the source code and do you support it post-launch?",
     answer:
-      "We focus on outcomes over deliverables. We build initial, working proof-of-concepts in weeks. After launching and integrating the system into your active environment, we remain long-term development partners, continuously optimizing, scaling, and automating workflows as your operations grow.",
+      "Yes. Upon final milestone handover you own 100% of your GitHub repository, database instance, and API credentials. Every launch includes a 30-day stability warranty, with optional ongoing SLA retainers.",
   },
 ];
 
 const FaqSection = () => {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
 
   const toggleAccordion = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -42,70 +42,65 @@ const FaqSection = () => {
   return (
     <section
       id="faq"
-      className="w-full border-t border-neutral-200 px-6 py-24 bg-white"
+      className="w-full border-t border-[var(--color-rule)] bg-[var(--color-paper)] py-20 lg:py-28"
       aria-labelledby="faq-heading"
     >
-      <div className="mx-auto  space-y-12">
-        {/* Section Header */}
-        <div className="space-y-4 text-center md:text-left">
-          <p className="text-xs font-mono uppercase tracking-normal text-blue-700 font-bold">
-            Frequently Asked Questions
-          </p>
-          <h2
-            id="faq-heading"
-            className="text-2xl font-mono tracking-tight tablet:text-3xl laptop:text-4xl text-slate-900 leading-tight"
-          >
-            Where imagination meets intelligence: Clarified.
-          </h2>
-          <p className="text-sm max-w-2xl font-inter leading-relaxed text-slate-700">
-            Answers to common queries regarding our AI-assisted execution model,
-            technology stack integration, and collaboration structure.
-          </p>
-        </div>
+      <div className="cobalt-container">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-4 lg:col-span-4">
+            <h2
+              id="faq-heading"
+              className="font-display text-[clamp(2rem,1.45rem+1.7vw,3rem)] font-semibold leading-[1.08] tracking-[var(--tracking-display)] text-[var(--color-ink)]"
+            >
+              Common questions on scope and delivery.
+            </h2>
+            <p className="text-base leading-relaxed text-[var(--color-ink-2)]">
+              Direct answers on timelines, codebase ownership, and technology
+              standards.
+            </p>
+          </div>
 
-        {/* FAQ Accordion List */}
-        <div className="space-y-4 border-t border-neutral-200 pt-6">
-          {faqData.map((item, index) => {
-            const isOpen = openIndex === index;
+          <div className="divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)] lg:col-span-8">
+            {faqData.map((item, index) => {
+              const isOpen = openIndex === index;
 
-            return (
-              <article
-                key={index}
-                className="border-b border-neutral-250 pb-4 transition-all duration-200"
-              >
-                <button
-                  onClick={() => toggleAccordion(index)}
-                  className="w-full flex items-center justify-between text-left py-3 group hover:text-blue-700 transition-colors focus:outline-none"
-                  aria-expanded={isOpen}
-                >
-                  <span className="font-mono text-sm sm:text-base font-semibold text-slate-900 group-hover:text-blue-700 transition-colors flex items-start">
-                    <span className="text-blue-700 mr-3 text-xs sm:text-sm pt-0.5 select-none font-bold">
-                      0{index + 1}.
+              return (
+                <article key={item.question} className="py-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleAccordion(index)}
+                    className="flex w-full items-center justify-between gap-4 py-4 text-left font-display text-base font-medium text-[var(--color-ink)] transition-colors duration-150 hover:text-[var(--color-accent)] sm:text-lg"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="flex items-baseline gap-3.5">
+                      <span className="font-mono text-xs text-[var(--color-muted)] tabular shrink-0">
+                        0{index + 1}
+                      </span>
+                      <span>{item.question}</span>
                     </span>
-                    <span>{item.question}</span>
-                  </span>
-                  <ChevronDown
-                    className={`size-4.5 text-slate-500 group-hover:text-blue-700 shrink-0 ml-4 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-blue-700" : ""
+                    <ChevronDown
+                      className={`size-4 shrink-0 text-[var(--color-muted)] transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[var(--color-accent)]" : ""
+                      }`}
+                    />
+                  </button>
+                  <div
+                    className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100 pb-4"
+                        : "grid-rows-[0fr] opacity-0"
                     }`}
-                  />
-                </button>
-                <div
-                  className={`grid transition-all duration-300 ease-in-out overflow-hidden ${
-                    isOpen
-                      ? "grid-rows-[1fr] opacity-100 mt-2"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="text-sm font-inter leading-relaxed text-slate-700 pr-4">
-                      {item.answer}
-                    </p>
+                  >
+                    <div className="overflow-hidden pl-8 pr-6">
+                      <p className="text-base leading-relaxed text-[var(--color-ink-2)]">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

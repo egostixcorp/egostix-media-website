@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display, Space_Mono } from "next/font/google";
+import {
+  Familjen_Grotesk,
+  IBM_Plex_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import JsonLd from "@/components/global/JsonLd";
+import { ProposalSwitcher } from "@/components/global/ProposalSwitcher";
 
 export const viewport: Viewport = {
   themeColor: "#1d4ed8",
@@ -10,20 +15,25 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const inter = Inter({
+const familjen = Familjen_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "600"],
+  variable: "--font-familjen",
+  display: "swap",
 });
 
-const mono = Space_Mono({
+const ibmPlex = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex",
+  display: "swap",
 });
 
-const serif = Playfair_Display({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-serif",
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -145,20 +155,29 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${serif.variable} ${mono.variable}`}
+      className={`${familjen.variable} ${ibmPlex.variable} ${jetbrains.variable}`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              process.env.NODE_ENV === "development"
+                ? `(function(){try{var k="egostix_hallmark_proposal";var v=["cobalt","studio","newsprint","editorial","grid"];var p=new URLSearchParams(window.location.search).get("proposal");var s=localStorage.getItem(k);var t=(p&&v.indexOf(p)>-1)?p:(s&&v.indexOf(s)>-1?s:"cobalt");document.documentElement.setAttribute("data-hallmark",t);}catch(e){document.documentElement.setAttribute("data-hallmark","cobalt");}})();`
+                : `document.documentElement.setAttribute("data-hallmark","cobalt");`,
+          }}
+        />
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
-      <body className="bg-background text-foreground font-inter antialiased transition-colors duration-200">
+      <body className="bg-[var(--color-paper)] text-[var(--color-ink)] font-sans antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           {children}
+          <ProposalSwitcher />
         </ThemeProvider>
       </body>
     </html>

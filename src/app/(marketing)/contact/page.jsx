@@ -43,23 +43,20 @@ const contactPageSchema = {
 
 const ContactPage = () => {
   return (
-    <main className="w-full px-6 py-24">
+    <main className="w-full py-24 bg-[var(--color-paper)] text-[var(--color-ink)]">
       <JsonLd data={contactPageSchema} />
-      <div className="mx-auto max-w-6xl space-y-12">
-        {/* Left-Aligned Header Section */}
-        <section className="space-y-6 pt-10">
-          <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-bold">
-            Project Scoping
-          </p>
-          <h1 className="max-w-4xl text-3xl font-mono tracking-tight tablet:text-4xl laptop:text-6xl text-neutral-900">
-            Contact us to begin.
+      <div className="cobalt-container space-y-12">
+        <section className="space-y-5 border-b border-[var(--color-rule)] pb-10 pt-6">
+          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,1.6rem+2.5vw,4rem)] font-semibold leading-[1.04] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
+            Contact us to scope your system.
           </h1>
-          <p className="max-w-3xl text-sm font-inter leading-relaxed text-neutral-600 tablet:text-base">
-            We partner with businesses and scaleups that need operational velocity, workflow automation, or high-performance digital systems. Send your real business problem or workflow bottleneck—our engineers respond within 24–48 hours with a direct proposal and prototype timeline.
+          <p className="max-w-3xl text-base leading-relaxed text-[var(--color-ink-2)]">
+            Share the operational bottleneck, storefront upgrade, or internal tool
+            you want built. Our engineers respond within 24 to 48 hours with a
+            clear timeline and fixed quote.
           </p>
         </section>
 
-        {/* Embedded Interactive Contact Section (Coordinates Left / Form Right) */}
         <ContactSection />
       </div>
     </main>

@@ -27,7 +27,6 @@ export default function BlogList({ posts = [] }) {
     const counts = new Map();
 
     posts.forEach((post) => {
-      // Categories
       if (post.category) {
         const cat =
           typeof post.category === "string"
@@ -35,7 +34,6 @@ export default function BlogList({ posts = [] }) {
             : post.category;
         counts.set(cat, (counts.get(cat) || 0) + 1);
       }
-      // Tags
       if (Array.isArray(post.tags)) {
         post.tags.forEach((tag) => {
           const t = typeof tag === "string" ? tag.trim() : tag;
@@ -46,9 +44,7 @@ export default function BlogList({ posts = [] }) {
 
     return Array.from(counts.entries())
       .sort((a, b) => {
-        if (b[1] !== a[1]) {
-          return b[1] - a[1];
-        }
+        if (b[1] !== a[1]) return b[1] - a[1];
         return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;
       })
       .slice(0, 6)
@@ -74,10 +70,10 @@ export default function BlogList({ posts = [] }) {
 
   return (
     <section className="space-y-8">
-      <div className="flex flex-col gap-4 border-y border-neutral-200 py-5 tablet:flex-row tablet:items-center tablet:justify-between">
-        <p className="font-mono text-xs uppercase tracking-normal text-slate-700 font-medium">
-          Filter posts
-        </p>
+      <div className="flex flex-col gap-4 border-y border-[var(--color-rule)] py-5 tablet:flex-row tablet:items-center tablet:justify-between">
+        <span className="text-sm font-medium text-[var(--color-ink-2)]">
+          Filter by topic
+        </span>
 
         <div className="flex flex-wrap gap-2">
           {filters.map((filter) => {
@@ -87,18 +83,17 @@ export default function BlogList({ posts = [] }) {
               <button
                 key={filter.value}
                 type="button"
-                onClick={() => {
-                  console.log("Blog filter changed to:", filter.value);
-                  setActiveFilter(filter.value);
-                }}
+                onClick={() => setActiveFilter(filter.value)}
                 className={
                   isActive
-                    ? "rounded border border-blue-700 bg-blue-700 px-3 py-2 font-mono text-xs text-white transition duration-150"
-                    : "rounded border border-neutral-300 bg-white px-3 py-2 font-mono text-xs text-slate-700 transition duration-150 hover:border-blue-700 hover:text-blue-700"
+                    ? "rounded-[var(--radius-input)] border border-[var(--color-accent-edge)] bg-[var(--color-accent)] px-3.5 py-2 text-xs font-medium text-[var(--color-accent-ink)] transition-colors duration-150"
+                    : "rounded-[var(--radius-input)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3.5 py-2 text-xs font-medium text-[var(--color-ink-2)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-ink)]"
                 }
               >
                 {filter.value === ALL ? "All" : normalizeLabel(filter.value)}
-                <span className="ml-2 opacity-70">{filter.count}</span>
+                <span className="ml-1.5 font-mono tabular opacity-75">
+                  {filter.count}
+                </span>
               </button>
             );
           })}
@@ -120,50 +115,52 @@ export default function BlogList({ posts = [] }) {
             <li key={slug}>
               <Link
                 href={`/blog/${slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded border border-neutral-300 bg-white transition hover:border-blue-600"
+                className="cut flex h-full flex-col overflow-hidden transition-colors duration-150 hover:border-[var(--color-accent)]"
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-neutral-100">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--color-rule)] bg-[var(--color-paper-2)]">
                   <NextImage
                     src={coverImage || "/egostix-media-trans.png"}
                     alt={coverAlt || title}
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                    className="object-cover"
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col gap-6 p-6">
-                  <div className="space-y-3 border-b border-neutral-200 pb-5">
-                    <p className="font-mono text-xs text-neutral-600">{date}</p>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {category ? (
-                        <span className="rounded border border-blue-100 bg-blue-50/50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-700 uppercase tracking-wider">
+                <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-muted)]">
+                      <time className="font-mono tabular">{date}</time>
+                      {category && (
+                        <span className="font-medium text-[var(--color-accent)]">
                           {normalizeLabel(category)}
                         </span>
-                      ) : null}
-                      {tags?.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 font-mono text-[10px] text-slate-700"
-                        >
-                          #{normalizeLabel(tag).replace(/\s+/g, "")}
-                        </span>
-                      ))}
+                      )}
                     </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <h2 className="font-mono text-xl text-neutral-950 transition group-hover:text-blue-700 tablet:text-2xl">
+                    <h2 className="font-display text-xl font-semibold text-[var(--color-ink)]">
                       {title}
                     </h2>
-                    <p className="text-sm leading-relaxed text-neutral-700">
+                    <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
                       {description}
                     </p>
                   </div>
+
+                  {Array.isArray(tags) && tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 border-t border-[var(--color-rule)] pt-4">
+                      {tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2.5 py-1 text-xs text-[var(--color-ink-2)]"
+                        >
+                          {normalizeLabel(tag)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </Link>
             </li>
-          ),
+          )
         )}
       </ul>
     </section>

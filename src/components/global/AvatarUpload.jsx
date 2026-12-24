@@ -95,32 +95,32 @@ export default function AvatarUpload({ value = "", onChange, userName = "User" }
   };
 
   return (
-    <div className="space-y-3 font-inter">
-      <label className="block text-[11px] font-mono uppercase text-slate-700 font-bold">
-        Profile Photo & Avatar
+    <div className="space-y-3 font-sans">
+      <label className="block text-xs font-medium text-[var(--color-ink-2)]">
+        Profile Photo &amp; Avatar
       </label>
 
       {/* Single Unified Card: Avatar Preview + Direct Input Controls */}
-      <div className="rounded-xl border border-neutral-200 bg-neutral-50/60 p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-5 shadow-xs transition">
+      <div className="hm-well p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-5 transition-colors">
         {/* Avatar Visual Preview */}
         <div className="relative shrink-0">
-          <div className="size-20 rounded-2xl border-2 border-neutral-200 bg-white overflow-hidden flex items-center justify-center text-slate-400 shadow-sm relative ring-4 ring-neutral-100">
+          <div className="size-20 rounded-[var(--radius-card)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] overflow-hidden flex items-center justify-center text-[var(--color-muted)] relative">
             {value ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={value}
                 alt="Profile Avatar"
-                className="size-full object-cover rounded-2xl"
+                className="size-full object-cover"
               />
             ) : (
-              <span className="font-mono font-bold text-2xl text-blue-700">
+              <span className="font-display font-bold text-2xl text-[var(--color-accent)]">
                 {getInitials(userName)}
               </span>
             )}
 
             {isUploading && (
-              <div className="absolute inset-0 bg-slate-950/70 flex flex-col items-center justify-center text-white backdrop-blur-xs">
-                <Loader2 className="size-6 animate-spin text-blue-400" />
+              <div className="absolute inset-0 bg-[var(--color-graphite)]/75 flex flex-col items-center justify-center text-[var(--color-accent-ink)] backdrop-blur-sm">
+                <Loader2 className="size-6 animate-spin text-[var(--color-accent-2)]" />
               </div>
             )}
           </div>
@@ -129,10 +129,10 @@ export default function AvatarUpload({ value = "", onChange, userName = "User" }
         {/* Action Controls & Metadata Info */}
         <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left w-full">
           <div className="space-y-0.5">
-            <h5 className="font-mono text-xs font-bold text-slate-900">
+            <h5 className="font-display text-sm font-semibold text-[var(--color-ink)]">
               {userName || "Your Profile"}
             </h5>
-            <p className="text-[11px] text-slate-500 font-inter">
+            <p className="text-xs text-[var(--color-muted)]">
               JPG, PNG, WebP up to 5MB. Photo will appear across platform headers and activity logs.
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function AvatarUpload({ value = "", onChange, userName = "User" }
               type="button"
               disabled={isUploading}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white font-mono text-xs font-semibold shadow-xs transition min-h-[40px]"
+              className="hm-btn-primary inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium disabled:opacity-50 min-h-[40px]"
             >
               {isUploading ? (
                 <>
@@ -171,7 +171,7 @@ export default function AvatarUpload({ value = "", onChange, userName = "User" }
               <button
                 type="button"
                 onClick={handleRemove}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-neutral-200 bg-white hover:bg-red-50 hover:border-red-200 text-red-600 font-mono text-xs font-semibold transition min-h-[40px]"
+                className="hm-btn-secondary inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--color-error)] min-h-[40px]"
               >
                 <Trash2 className="size-3.5" />
                 <span>Remove</span>
@@ -182,14 +182,14 @@ export default function AvatarUpload({ value = "", onChange, userName = "User" }
       </div>
 
       {uploadSuccess && (
-        <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">
-          <CheckCircle2 className="size-4 text-emerald-600 shrink-0" />
+        <div className="flex items-center gap-2 text-xs text-[var(--color-accent)] bg-[var(--color-accent-wash)] border border-[var(--color-accent-2)] p-2.5 rounded-[var(--radius-input)]">
+          <CheckCircle2 className="size-4 text-[var(--color-accent)] shrink-0" />
           <span>Profile photo updated successfully!</span>
         </div>
       )}
 
       {error && (
-        <div className="flex items-center gap-2 text-xs font-mono text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-lg">
+        <div className="flex items-center gap-2 text-xs text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 p-2.5 rounded-[var(--radius-input)]">
           <AlertCircle className="size-4 text-red-500 shrink-0" />
           <span>{error}</span>
         </div>

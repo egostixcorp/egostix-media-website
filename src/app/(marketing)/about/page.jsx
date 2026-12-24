@@ -1,7 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Layers, Cpu } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/global/JsonLd";
+import CobaltDotBackdrop from "@/components/ui/CobaltDotBackdrop";
 
 export const metadata = {
   title: "About Us & Engineering Foundations | Egostix Media",
@@ -22,30 +24,49 @@ export const metadata = {
 const principles = [
   {
     title: "Systems, Not Campaigns",
-    body: "We do not build static digital brochures or one-off marketing stunts that decay the month after launch. We engineer integrated frameworks—combining responsive Next.js frontend code, Supabase data schemas, and conversational AI—that scale and evolve with your business.",
+    body: "We do not build static digital brochures or one-off marketing stunts that decay after launch. We engineer integrated Next.js frontends, Supabase schemas, and automated routing that scale with your business.",
   },
   {
     title: "Outcomes Over Output",
-    body: "Lines of code and design deliverables are meaningless unless real operational metrics move in your business. We measure success by concrete outcomes: inquiries converted, repetitive manual hours automated, sub-second edge speeds, and measurable revenue growth.",
+    body: "Lines of code and design deliverables only matter when real operational metrics move: inquiries converted, repetitive admin hours automated, sub-second edge loads, and measurable sales growth.",
   },
   {
     title: "Intelligence Compounds",
-    body: "The best business systems get faster and smarter with active usage. We design automated feedback loops, CRM webhook synchronizations, and analytics telemetry into every system from Day 1 so your operations compound in velocity over time.",
+    body: "Well-architected systems become faster with use. We design structured analytics, CRM webhook sync, and automated follow-up loops into every build from day one.",
   },
 ];
 
 const capabilities = [
   {
+    code: "01",
     title: "Productized Sprint Execution",
-    description: "Traditional agencies bill endless hourly retainers with vague deliverables. We work in disciplined 7-day sprints with functional prototypes in Week 1 and production deployment in 2–4 weeks.",
+    description:
+      "Instead of billing vague hourly retainers, we work in disciplined weekly sprints with functional prototypes in Week 1 and production deployment in 2 to 4 weeks.",
   },
   {
+    code: "02",
     title: "Full-Stack System Ownership",
-    description: "You own 100% of your codebase, data models, and API configurations. We build on modern standards (Next.js, Supabase, PostgreSQL) with zero proprietary vendor lock-in.",
+    description:
+      "You own 100% of your codebase, database schemas, and API credentials. We build on open standards (Next.js, Supabase, PostgreSQL) with zero proprietary lock-in.",
   },
   {
+    code: "03",
     title: "AI-Native Engineering Workflows",
-    description: "We use AI-assisted engineering systems internally to compress build times from months to weeks, passing speed, cost efficiency, and higher architectural rigor directly to our clients.",
+    description:
+      "We pair AI-assisted development workflows with strict TypeScript verification and modular architecture to compress build cycles without sacrificing code quality.",
+  },
+];
+
+const teamMembers = [
+  {
+    name: "Titas",
+    focus: "Product Architecture & Engineering",
+    image: "/team/titas.png",
+  },
+  {
+    name: "Arun",
+    focus: "Systems & Operations Delivery",
+    image: "/team/arun.png",
   },
 ];
 
@@ -78,67 +99,63 @@ const aboutPageSchema = {
 
 const AboutPage = () => {
   return (
-    <main className="w-full px-6 py-24 bg-white text-slate-900">
+    <main className="w-full py-24 bg-[var(--color-paper)] text-[var(--color-ink)]">
       <JsonLd data={aboutPageSchema} />
-      <div className="mx-auto max-w-6xl space-y-20">
-        {/* Header Section */}
-        <section className="space-y-6 pt-10">
-          <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-bold">
-            Studio Background
-          </p>
-          <h1 className="max-w-4xl text-3xl font-mono tracking-tight tablet:text-4xl laptop:text-6xl text-slate-900 leading-tight">
-            Egostix Media builds systems where creativity, engineering, and intelligence meet.
+      <div className="cobalt-container space-y-20">
+        {/* Header */}
+        <section className="relative overflow-hidden space-y-5 border-b border-[var(--color-rule)] pb-10 pt-6">
+          <CobaltDotBackdrop shape="star" opacity={0.26} />
+          <h1 className="relative z-10 max-w-4xl font-display text-[clamp(2.25rem,1.6rem+2.5vw,4rem)] font-semibold leading-[1.04] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
+            Egostix Media builds software where creativity, engineering, and intelligence meet.
           </h1>
-          <p className="max-w-3xl text-sm tablet:text-base font-inter leading-relaxed text-slate-700">
-            Egostix Media is an AI-native productized software and media studio operating under <strong>Egostix Engineering Pvt. Ltd. (2026)</strong>. We help modern businesses, private clinics, creators, and scaleups move faster through rapid software development, workflow automation, and robust digital infrastructure.
+          <p className="relative z-10 max-w-3xl text-base leading-relaxed text-[var(--color-ink-2)]">
+            Operating under <strong>Egostix Engineering Pvt. Ltd. (2026)</strong>,
+            we help businesses, clinics, creators, and growing teams move faster
+            through rapid web engineering, internal tooling, and workflow
+            automation.
           </p>
         </section>
 
         {/* Why Egostix Media Exists */}
-        <section className="grid gap-10 border-t border-neutral-200 pt-12 md:grid-cols-[0.8fr_1fr]">
-          <div className="space-y-3">
-            <h2 className="text-2xl font-mono font-bold tracking-tight tablet:text-3xl text-slate-900">
-              Why Egostix Media Exists
+        <section className="grid gap-10 md:grid-cols-12">
+          <div className="space-y-2 md:col-span-5">
+            <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+              Why Egostix Media exists
             </h2>
-            <p className="font-mono text-xs text-blue-600 uppercase tracking-wider font-semibold">
-              The Problem with Outdated Systems
+            <p className="text-sm text-[var(--color-muted)]">
+              Replacing manual bottlenecks and slow agency cycles.
             </p>
           </div>
 
-          <div className="space-y-5 text-sm font-inter leading-relaxed text-slate-700 tablet:text-base">
+          <div className="space-y-5 text-base leading-relaxed text-[var(--color-ink-2)] md:col-span-7">
             <p>
-              Most businesses operate using fragmented tools, manual spreadsheets, and slow digital infrastructure. Meanwhile, AI has permanently transformed how high-performance software, content platforms, and automation workflows can be engineered.
+              Most growing businesses still operate on disconnected tools, manual
+              spreadsheets, and slow legacy websites. At the same time, modern
+              frameworks and AI workflows have changed how quickly reliable
+              software can be built.
             </p>
             <p>
-              Traditional development agencies are slow, expensive, and rely on manual labor that stretches basic websites into 6-month projects. Egostix Media exists to replace that inefficiency: we combine productized software engineering with AI-assisted workflows to deliver production-grade systems in 2 to 4 weeks.
-            </p>
-            <p>
-              The companies that thrive in the coming decade will not necessarily be the largest companies—they will be the fastest-moving companies with the best systems, automated follow-ups, and adaptive infrastructure. We build those systems.
+              Traditional agencies stretch straightforward websites and internal
+              portals into multi-month projects billed by the hour. Egostix Media
+              replaces that cycle with fixed-scope sprints that deliver working
+              production systems in 2 to 4 weeks.
             </p>
           </div>
         </section>
 
         {/* Three Core Principles */}
-        <section className="space-y-6 border-t border-neutral-200 pt-12">
-          <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-bold">
-              Foundational Values
-            </p>
-            <h2 className="text-2xl font-mono font-bold text-slate-900">
-              The Three Pillars of Our Engineering
-            </h2>
-          </div>
+        <section className="space-y-8 border-t border-[var(--color-rule)] pt-14">
+          <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            Three pillars of our engineering
+          </h2>
 
           <div className="grid gap-6 md:grid-cols-3">
             {principles.map((principle) => (
-              <article
-                key={principle.title}
-                className="rounded-lg border border-neutral-300 bg-white p-6 space-y-3 hover:border-blue-600 transition"
-              >
-                <h3 className="font-mono text-lg text-blue-700 font-bold">
+              <article key={principle.title} className="cut p-6 space-y-3">
+                <h3 className="font-display text-lg font-semibold text-[var(--color-accent)]">
                   {principle.title}
                 </h3>
-                <p className="text-sm font-inter leading-relaxed text-slate-600">
+                <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
                   {principle.body}
                 </p>
               </article>
@@ -147,29 +164,21 @@ const AboutPage = () => {
         </section>
 
         {/* Studio Delivery Capabilities */}
-        <section className="space-y-6 border-t border-neutral-200 pt-12">
-          <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-bold">
-              Delivery Standards
-            </p>
-            <h2 className="text-2xl font-mono font-bold text-slate-900">
-              How We Execute Differently
-            </h2>
-          </div>
+        <section className="space-y-8 border-t border-[var(--color-rule)] pt-14">
+          <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            How we execute differently
+          </h2>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {capabilities.map((cap, idx) => (
-              <div
-                key={idx}
-                className="rounded-lg border border-neutral-200 bg-neutral-50/60 p-6 space-y-3"
-              >
-                <div className="flex size-8 items-center justify-center rounded bg-blue-100 text-blue-700 font-mono text-xs font-bold">
-                  0{idx + 1}
-                </div>
-                <h3 className="font-mono text-base font-bold text-slate-900">
+            {capabilities.map((cap) => (
+              <div key={cap.code} className="cut-well p-6 space-y-3">
+                <span className="font-mono text-sm font-medium text-[var(--color-accent)] tabular">
+                  {cap.code}
+                </span>
+                <h3 className="font-display text-lg font-semibold text-[var(--color-ink)]">
                   {cap.title}
                 </h3>
-                <p className="text-xs font-inter leading-relaxed text-slate-600">
+                <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
                   {cap.description}
                 </p>
               </div>
@@ -177,67 +186,120 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* Corporate Coordinates & Parent Organization */}
-        <section className="rounded-xl border border-neutral-300 bg-neutral-50 p-8 space-y-6">
-          <div className="space-y-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-slate-500 font-bold">
-              Parent Entity & Studio Coordinates
-            </span>
-            <h3 className="font-mono text-xl font-bold text-slate-900">
-              Egostix Engineering Pvt. Ltd.
-            </h3>
+        {/* Studio Leadership */}
+        <section className="space-y-8 border-t border-[var(--color-rule)] pt-14">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+              Direct engineering leadership
+            </h2>
+            <p className="text-base leading-relaxed text-[var(--color-ink-2)]">
+              Every engagement is led directly by our core engineering studio
+              without account-manager handoffs.
+            </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3 font-mono text-xs text-slate-700 pt-2 border-t border-neutral-200">
-            <div>
-              <p className="text-slate-400 uppercase font-semibold mb-1">Corporate HQ</p>
-              <p className="text-slate-900 font-medium">Badkulla, Nadia</p>
-              <p className="text-slate-600">West Bengal, India - 741121</p>
-            </div>
-
-            <div>
-              <p className="text-slate-400 uppercase font-semibold mb-1">Direct Communication</p>
-              <a href="mailto:contact@egostix.com" className="text-blue-600 hover:underline block">
-                contact@egostix.com
-              </a>
-              <a href="tel:+917319274817" className="text-blue-600 hover:underline block mt-0.5">
-                +91 73192 74817
-              </a>
-            </div>
-
-            <div>
-              <p className="text-slate-400 uppercase font-semibold mb-1">Global Coverage</p>
-              <p className="text-slate-900 font-medium">Remote & Distributed</p>
-              <p className="text-slate-600">Serving clients across US, UK, EU & India</p>
-            </div>
+          <div className="grid gap-6 sm:grid-cols-2 max-w-2xl">
+            {teamMembers.map((member) => (
+              <article key={member.name} className="cut overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-[var(--color-paper-2)] border-b border-[var(--color-rule)]">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name} — ${member.focus}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 320px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="p-5 space-y-1">
+                  <h3 className="font-display text-lg font-semibold text-[var(--color-ink)]">
+                    {member.name}
+                  </h3>
+                  <p className="text-sm text-[var(--color-ink-2)]">
+                    {member.focus}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
+        {/* Corporate Coordinates */}
+        <section className="cut-well p-6 sm:p-8 space-y-6">
+          <div className="space-y-1">
+            <h2 className="font-display text-xl font-semibold text-[var(--color-ink)]">
+              Egostix Engineering Pvt. Ltd.
+            </h2>
+            <p className="text-sm text-[var(--color-muted)]">
+              Parent corporate entity and verified studio coordinates.
+            </p>
+          </div>
+
+          <dl className="grid gap-6 border-t border-[var(--color-rule)] pt-5 text-sm md:grid-cols-3">
+            <div>
+              <dt className="text-xs text-[var(--color-muted)] mb-1">
+                Corporate HQ
+              </dt>
+              <dd className="font-medium text-[var(--color-ink)]">
+                Badkulla, Nadia
+              </dd>
+              <dd className="text-[var(--color-ink-2)]">
+                West Bengal, India - 741121
+              </dd>
+            </div>
+
+            <div>
+              <dt className="text-xs text-[var(--color-muted)] mb-1">
+                Direct Communication
+              </dt>
+              <dd>
+                <a
+                  href="mailto:contact@egostix.com"
+                  className="font-mono text-[13px] text-[var(--color-accent)] cobalt-link block"
+                >
+                  contact@egostix.com
+                </a>
+                <a
+                  href="tel:+917319274817"
+                  className="font-mono text-[13px] text-[var(--color-accent)] cobalt-link block mt-1"
+                >
+                  +91 73192 74817
+                </a>
+              </dd>
+            </div>
+
+            <div>
+              <dt className="text-xs text-[var(--color-muted)] mb-1">
+                Delivery Coverage
+              </dt>
+              <dd className="font-medium text-[var(--color-ink)]">
+                Remote &amp; Distributed
+              </dd>
+              <dd className="text-[var(--color-ink-2)]">
+                Serving clients across India, US, UK, and EU
+              </dd>
+            </div>
+          </dl>
+        </section>
+
         {/* CTA */}
-        <section className="border-t border-neutral-200 pt-12">
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-            <div className="space-y-2">
-              <h2 className="text-2xl font-mono font-bold text-slate-900">
-                Let&apos;s build your next system.
-              </h2>
-              <p className="text-sm font-inter text-slate-600">
-                Explore our service catalog or schedule an introductory discovery conversation with an engineer.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/service"
-                className="inline-flex items-center justify-center rounded border border-neutral-300 bg-white px-5 py-3 font-mono text-xs font-semibold text-slate-800 hover:border-blue-600 transition"
-              >
-                Explore Services
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded bg-blue-700 px-5 py-3 font-mono text-xs font-bold text-white hover:bg-blue-800 transition"
-              >
-                Contact Engineers &rarr;
-              </Link>
-            </div>
+        <section className="flex flex-col items-start justify-between gap-6 border-t border-[var(--color-rule)] pt-10 md:flex-row md:items-center">
+          <div className="space-y-1.5">
+            <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)]">
+              Let&apos;s build your next system.
+            </h2>
+            <p className="text-base text-[var(--color-ink-2)]">
+              Explore our services or schedule a technical scoping call with an
+              engineer.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/service" className="key">
+              Explore services
+            </Link>
+            <Link href="/contact" className="key key--primary">
+              <span>Contact engineers</span>
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
         </section>
       </div>

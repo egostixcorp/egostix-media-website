@@ -196,11 +196,11 @@ const DashboardHeader = ({ onOpenMobileNav }) => {
   const description =
     currentConfig.descriptions[role] || currentConfig.descriptions.owner;
 
-  // Role pill styling
+  // Role pill styling (unified blue tokens across all Hallmark themes)
   const roleBadgeStyles = {
-    owner: "bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/80",
-    staff: "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/80",
-    client: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80"
+    owner: "bg-[var(--color-accent)] text-[var(--color-accent-ink)] border-[var(--color-accent-edge)]",
+    staff: "bg-[var(--color-accent-wash)] text-[var(--color-accent)] border-[var(--color-accent-2)]",
+    client: "bg-[var(--color-paper-2)] text-[var(--color-accent)] border-[var(--color-rule-2)]"
   };
 
   const roleLabels = {
@@ -210,75 +210,62 @@ const DashboardHeader = ({ onOpenMobileNav }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b border-neutral-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 sm:px-8 py-3 sm:py-4 transition-colors shadow-xs">
+    <header className="sticky top-0 z-30 w-full border-b border-[var(--color-rule)] bg-[var(--color-paper)]/95 backdrop-blur-md px-4 sm:px-8 py-3 sm:py-4 transition-colors shadow-[var(--shadow-card)]">
       <div className="max-w-7xl mx-auto flex flex-col gap-2.5 sm:gap-3">
         {/* Top Meta Navigation & Badges Row */}
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Mobile Drawer Button + Breadcrumb Trail */}
           <div className="flex items-center gap-2 min-w-0">
-            {/* Mobile Hamburger Drawer Trigger (44px min touch target) */}
             <button
               onClick={onOpenMobileNav}
               type="button"
-              className="lg:hidden p-2 -ml-1 rounded-lg text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-neutral-100 dark:hover:bg-slate-800 border border-neutral-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 transition flex items-center justify-center shrink-0 min-w-[40px] min-h-[40px]"
+              className="lg:hidden p-2 -ml-1 rounded-[var(--radius-input)] text-[var(--color-ink-2)] hover:text-[var(--color-accent)] hover:bg-[var(--color-paper-2)] border border-[var(--color-rule-2)] transition-colors flex items-center justify-center shrink-0 min-w-[40px] min-h-[40px]"
               aria-label="Open Navigation Menu"
             >
               <Menu className="size-5" />
             </button>
 
-            {/* Breadcrumb Trail */}
-            <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono text-neutral-500 dark:text-slate-400 truncate">
-              <span className="text-neutral-400 dark:text-slate-500 hidden xs:inline">Dashboard</span>
-              <ChevronRight className="size-3 text-neutral-300 dark:text-slate-600 hidden xs:inline shrink-0" />
-              <span className="text-neutral-400 dark:text-slate-500 truncate max-w-[80px] sm:max-w-none">{currentConfig.category}</span>
-              <ChevronRight className="size-3 text-neutral-300 dark:text-slate-600 shrink-0" />
-              <span className="font-semibold text-neutral-900 dark:text-slate-100 truncate">{currentConfig.title}</span>
+            <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-sans text-[var(--color-muted)] truncate">
+              <span className="hidden sm:inline">Dashboard</span>
+              <ChevronRight className="size-3.5 text-[var(--color-rule-2)] hidden sm:inline shrink-0" />
+              <span className="truncate max-w-[100px] sm:max-w-none">{currentConfig.category}</span>
+              <ChevronRight className="size-3.5 text-[var(--color-rule-2)] shrink-0" />
+              <span className="font-semibold text-[var(--color-ink)] truncate">{currentConfig.title}</span>
             </div>
           </div>
 
           {/* Right Status & Role Metadata */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {/* Theme Toggle Component */}
+          <div className="flex items-center gap-2 shrink-0">
             <ThemeToggle />
 
-            {/* Active Client Context Badge */}
             {activeClient && (
-              <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-md border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-slate-800/80 px-2 sm:px-2.5 py-1 text-[10px] font-mono text-neutral-700 dark:text-slate-300 max-w-[120px] sm:max-w-none truncate">
-                <span className="size-1.5 rounded-full bg-blue-600 shrink-0" />
-                <span className="font-semibold truncate">{activeClient.shortName || activeClient.name}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2.5 py-1 text-xs font-sans font-medium text-[var(--color-ink-2)] max-w-[140px] sm:max-w-none truncate">
+                <span className="font-semibold truncate text-[var(--color-ink)]">{activeClient.shortName || activeClient.name}</span>
               </span>
             )}
 
-            {/* Role Badge */}
             <span
-              className={`inline-flex items-center gap-1 rounded-md border px-2 sm:px-2.5 py-1 text-[10px] font-mono font-bold tracking-wide uppercase ${
+              className={`inline-flex items-center gap-1.5 rounded-[var(--radius-input)] border px-2.5 py-1 text-xs font-sans font-semibold ${
                 roleBadgeStyles[role] || roleBadgeStyles.owner
               }`}
             >
-              <Zap className="size-3 shrink-0" />
               <span>{roleLabels[role] || "Dashboard"}</span>
-            </span>
-
-            {/* Live Status Pill */}
-            <span className="hidden md:inline-flex items-center gap-1.5 rounded-md border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/50 px-2 py-1 text-[10px] font-mono text-emerald-700 dark:text-emerald-300">
-              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Live</span>
             </span>
           </div>
         </div>
 
         {/* Page Title & Context Description Row */}
         <div className="flex items-start justify-between gap-4">
-          <div className="space-y-0.5 sm:space-y-1 min-w-0">
-            <div className="flex items-center gap-2 sm:gap-2.5">
-              <div className="p-1 sm:p-1.5 rounded-lg bg-neutral-100 dark:bg-slate-800 text-neutral-800 dark:text-slate-200 shrink-0">
-                <Icon className="size-4 sm:size-5 text-blue-700 dark:text-blue-400" />
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2.5">
+              <div className="p-1.5 rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] text-[var(--color-accent)] shrink-0">
+                <Icon className="size-4 sm:size-5" />
               </div>
-              <h1 className="text-lg sm:text-2xl font-mono font-bold tracking-tight text-neutral-900 dark:text-slate-100 truncate">
+              <h1 className="text-lg sm:text-2xl font-display font-semibold tracking-[var(--tracking-display)] text-[var(--color-ink)] truncate">
                 {currentConfig.title}
               </h1>
             </div>
-            <p className="text-xs sm:text-sm font-inter text-neutral-600 dark:text-slate-400 leading-relaxed max-w-3xl line-clamp-2 sm:line-clamp-none">
+            <p className="text-xs sm:text-sm font-sans text-[var(--color-ink-2)] leading-relaxed max-w-3xl line-clamp-2 sm:line-clamp-none">
               {description}
             </p>
           </div>

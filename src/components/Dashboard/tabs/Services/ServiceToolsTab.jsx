@@ -6,40 +6,45 @@ import { Layers, Database, Navigation } from "lucide-react";
 
 const ServiceToolsTab = () => {
   const { activeClient } = useDashboard();
-  const [dbEngine, setDbEngine] = useState("PostgreSQL");
+  const [dbEngine, setDbEngine] = useState(
+    activeClient?.config?.dbEngine || "PostgreSQL"
+  );
+
+  const connectedNodes = activeClient?.config?.fleetNodes || "0 (awaiting endpoint setup)";
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-        <div className="space-y-1">
-          <h3 className="text-lg font-mono text-slate-900 dark:text-slate-100 font-semibold flex items-center gap-2">
-            <Layers className="size-5 text-blue-700 dark:text-blue-400" />
-            AI Internal Tools & Enterprise Operations Console
-          </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl font-inter">
-            Custom business systems, relational/cloud database operations, and logistics telemetry for {activeClient?.name}.
-          </p>
+    <div className="space-y-6 animate-in fade-in duration-200">
+      <div className="hm-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <Layers className="size-5 text-[var(--color-accent)] shrink-0" />
+          <span className="text-sm font-display font-semibold text-[var(--color-ink)]">
+            Internal tools workspace: {activeClient?.name || "Organization"}
+          </span>
         </div>
-        <span className="text-xs font-mono font-bold bg-purple-100 dark:bg-purple-950/50 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-900/50 px-3 py-1 rounded">
-          Operational Cluster Active
+        <span className="text-xs font-sans font-semibold bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-accent-2)]/40 px-3 py-1 rounded-[var(--radius-input)] self-start sm:self-auto">
+          Supabase RLS enabled
         </span>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase border-b border-neutral-150 dark:border-slate-800 pb-2 flex items-center gap-2">
-            <Database className="size-4 text-blue-700 dark:text-blue-400" />
-            Database Operations & Architecture
-          </h4>
+        <div className="hm-card p-6 space-y-4">
+          <h2 className="text-sm font-display font-semibold text-[var(--color-ink)] border-b border-[var(--color-rule)] pb-3 flex items-center gap-2">
+            <Database className="size-4 text-[var(--color-accent)]" />
+            <span>Database architecture</span>
+          </h2>
           <div className="space-y-3 text-xs">
             <div>
-              <label className="block text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-bold mb-1">
-                Active Database Engine
+              <label
+                htmlFor="db-engine-select"
+                className="block text-xs font-medium text-[var(--color-ink-2)] mb-1.5"
+              >
+                Active database engine
               </label>
               <select
+                id="db-engine-select"
                 value={dbEngine}
                 onChange={(e) => setDbEngine(e.target.value)}
-                className="w-full rounded border border-neutral-300 dark:border-slate-700 px-3 py-2 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs focus:border-blue-700 focus:outline-none"
+                className="hm-input w-full px-3 py-2 font-sans text-xs"
               >
                 <option value="PostgreSQL">PostgreSQL Cloud (Primary)</option>
                 <option value="MySQL">MySQL Enterprise Cluster</option>
@@ -47,28 +52,30 @@ const ServiceToolsTab = () => {
                 <option value="Custom SQL">Custom Relational / Cloud DB</option>
               </select>
             </div>
-            <div className="p-3 bg-neutral-50 dark:bg-slate-800/60 rounded border border-neutral-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
-              <p>Active Engine: {dbEngine}</p>
-              <p>Connection Pool: 24 / 100 Active (Read Latency: 2.8ms)</p>
+            <div className="hm-well p-3 font-mono text-xs text-[var(--color-ink-2)] space-y-1">
+              <p>Selected engine: <strong className="text-[var(--color-ink)]">{dbEngine}</strong></p>
+              <p>Isolation mode: Row-Level Security (RLS)</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase border-b border-neutral-150 dark:border-slate-800 pb-2 flex items-center gap-2">
-            <Navigation className="size-4 text-blue-700 dark:text-blue-400" />
-            Fleet & Logistics Analytics Routing Node
-          </h4>
-          <div className="space-y-3 text-xs font-mono">
-            <div className="flex justify-between text-slate-700 dark:text-slate-300">
-              <span>Active GPS / Telemetry Trackers</span>
-              <span className="font-bold text-blue-700 dark:text-blue-400">18 Connected Nodes</span>
+        <div className="hm-card p-6 space-y-4">
+          <h2 className="text-sm font-display font-semibold text-[var(--color-ink)] border-b border-[var(--color-rule)] pb-3 flex items-center gap-2">
+            <Navigation className="size-4 text-[var(--color-accent)]" />
+            <span>Fleet &amp; logistics endpoints</span>
+          </h2>
+          <dl className="space-y-2.5 text-xs">
+            <div className="flex justify-between gap-2 text-[var(--color-ink-2)]">
+              <dt className="text-[var(--color-muted)]">Connected trackers</dt>
+              <dd className="font-mono font-medium text-[var(--color-accent)]">
+                {connectedNodes}
+              </dd>
             </div>
-            <div className="flex justify-between text-slate-700 dark:text-slate-300">
-              <span>Route Optimization Engine</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">Online (Real-Time)</span>
+            <div className="flex justify-between gap-2 text-[var(--color-ink-2)]">
+              <dt className="text-[var(--color-muted)]">Webhook status</dt>
+              <dd className="font-mono font-medium text-[var(--color-ink)]">Managed per tenant</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
     </div>

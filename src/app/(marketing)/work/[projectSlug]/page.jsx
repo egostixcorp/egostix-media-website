@@ -171,7 +171,7 @@ const MockupShell = ({ type, project, title }) => {
             </div>
             <div className="flex-1 bg-neutral-900 border border-neutral-850 p-1.5 rounded space-y-1">
               <span className="text-[6px] text-neutral-500 uppercase">AVG REPLY</span>
-              <div className="font-semibold text-neutral-250">2.8s</div>
+              <div className="font-semibold text-neutral-200">2.8s</div>
             </div>
             <div className="flex-1 bg-neutral-900 border border-neutral-850 p-1.5 rounded space-y-1">
               <span className="text-[6px] text-neutral-500 uppercase">EHR SYNC</span>
@@ -673,40 +673,33 @@ const ProjectCaseStudy = ({ params }) => {
   };
 
   return (
-    <main className="w-full px-6 py-24">
+    <main className="w-full py-24 bg-[var(--color-paper)] text-[var(--color-ink)]">
       <JsonLd data={projectSchema} />
-      <div className="mx-auto max-w-4xl space-y-16">
-        {/* Back Link */}
+      <div className="cobalt-container space-y-16">
         <div className="pt-6">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 font-mono text-xs font-medium text-neutral-500 hover:text-blue-600 transition-colors"
+            className="inline-flex items-center gap-2 font-display text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors duration-150"
           >
-            <ArrowLeft size={14} />
-            Back to Portfolio
+            <ArrowLeft size={16} />
+            <span>Back to portfolio</span>
           </Link>
         </div>
 
         {/* Hero Header */}
-        <header className="space-y-6">
-          <div className="space-y-2">
-            <span className="inline-block rounded bg-blue-50 border border-blue-200 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-blue-700">
+        <header className="space-y-5 max-w-4xl">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--color-muted)]">
+            <span className="font-medium text-[var(--color-accent)]">
               {project.service}
             </span>
-            <div className="flex items-center gap-4 text-xs font-mono text-neutral-500 pt-1">
-              <span className="uppercase text-[10px] font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded">
-                {project.category === "real-world" ? "Client Project" : "Skill Showcase"}
-              </span>
-              <span>Client: {project.client}</span>
-              <span>•</span>
-              <span>Year: {project.year}</span>
-            </div>
+            <span>Client: {project.client}</span>
+            <span className="font-mono tabular">Year: {project.year}</span>
           </div>
 
-          <h1 className="font-mono text-3xl tracking-tight text-neutral-900 tablet:text-5xl leading-tight">
+          <h1 className="font-display text-[clamp(2.25rem,1.6rem+2.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
             {project.title}
           </h1>
-          <p className="font-inter text-base tablet:text-lg text-neutral-600 leading-relaxed font-light">
+          <p className="text-lg leading-relaxed text-[var(--color-ink-2)]">
             {project.subtitle}
           </p>
           {project.liveUrl && (
@@ -715,10 +708,10 @@ const ProjectCaseStudy = ({ params }) => {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-semibold shadow-sm transition-all hover:gap-2.5"
+                className="key key--primary"
               >
                 <Globe className="size-4" />
-                <span>Visit Live Site</span>
+                <span>Visit live site</span>
                 <ExternalLink className="size-3.5 opacity-80" />
               </a>
             </div>
@@ -726,7 +719,7 @@ const ProjectCaseStudy = ({ params }) => {
         </header>
 
         {/* Hero Image */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 shadow-sm">
+        <div className="cut relative aspect-[16/9] w-full overflow-hidden bg-[var(--color-paper-2)]">
           <Image
             src={project.image}
             alt={project.title}
@@ -861,7 +854,7 @@ const ProjectCaseStudy = ({ params }) => {
                             }`}
                           >
                             {mockup.image ? (
-                              <div className="relative w-full overflow-hidden transition-all duration-500 bg-transparent group">
+                              <div className="relative w-full overflow-hidden transition-opacity duration-300 bg-transparent group">
                                 <Image
                                   src={mockup.image}
                                   alt={mockup.description || "Desktop Mockup"}
@@ -901,7 +894,7 @@ const ProjectCaseStudy = ({ params }) => {
                         <div key={index} className="group flex flex-col justify-between space-y-3">
                           <div className="w-full flex items-center justify-center">
                             {mockup.image ? (
-                              <div className="relative w-full rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300">
+                              <div className="relative w-full rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
                                 <Image
                                   src={mockup.image}
                                   alt={mockup.description || "Mobile Mockup"}
@@ -935,16 +928,16 @@ const ProjectCaseStudy = ({ params }) => {
         })()}
 
         {/* Technologies Used Bar */}
-        <section className="border-t border-b border-neutral-200 py-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span className="font-mono text-xs uppercase tracking-wider text-neutral-500">
-              Stack & Integrations:
+        <section className="border-y border-[var(--color-rule)] py-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <span className="font-display text-sm font-medium text-[var(--color-muted)]">
+              Stack and integrations
             </span>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded bg-neutral-100 border border-neutral-200 px-3 py-1 font-mono text-xs text-neutral-700"
+                  className="rounded border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-3 py-1 text-xs font-medium text-[var(--color-ink-2)]"
                 >
                   {tag}
                 </span>
@@ -954,40 +947,38 @@ const ProjectCaseStudy = ({ params }) => {
         </section>
 
         {/* Next Project & CTA */}
-        <section className="pt-10 flex flex-col sm:flex-row items-stretch gap-6">
-          {/* Next Case Study Link */}
-          <Link
-            href={`/work/${nextProject.slug}`}
-            className="flex-1 rounded-lg border border-neutral-200 p-6 hover:border-blue-500 transition-all group flex flex-col justify-between bg-white text-left"
-          >
-            <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-blue-600 transition-colors">
-              Next Case Study →
-            </span>
-            <div className="mt-2 space-y-1">
-              <h4 className="font-mono text-lg font-bold text-neutral-900 group-hover:text-blue-600 transition-colors">
-                {nextProject.title}
-              </h4>
-              <p className="text-xs font-inter text-neutral-500 line-clamp-2">
-                {nextProject.summary}
-              </p>
-            </div>
-          </Link>
+        <section className="flex flex-col items-stretch gap-6 pt-6 sm:flex-row">
+          {nextProject && (
+            <Link
+              href={`/work/${nextProject.slug}`}
+              className="cut flex flex-1 flex-col justify-between p-6 text-left transition-colors duration-150 hover:border-[var(--color-accent)]"
+            >
+              <span className="text-xs font-medium text-[var(--color-muted)]">
+                Next case study
+              </span>
+              <div className="mt-2 space-y-1">
+                <h4 className="font-display text-lg font-semibold text-[var(--color-ink)]">
+                  {nextProject.title}
+                </h4>
+                <p className="text-sm text-[var(--color-ink-2)] line-clamp-2">
+                  {nextProject.summary}
+                </p>
+              </div>
+            </Link>
+          )}
 
-          {/* Let's Talk CTA */}
-          <div className="flex-1 rounded-lg border border-blue-200 bg-blue-50/50 p-6 flex flex-col justify-between">
-            <div className="space-y-1">
-              <h4 className="font-mono text-lg font-bold text-blue-900">
+          <div className="cut-well flex flex-1 flex-col justify-between p-6">
+            <div className="space-y-1.5">
+              <h4 className="font-display text-lg font-semibold text-[var(--color-ink)]">
                 Have a similar challenge?
               </h4>
-              <p className="text-xs font-inter text-neutral-600 leading-relaxed">
-                Let&apos;s scope a custom business system built specifically for your operations. We can build it in weeks.
+              <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
+                Scope a custom system built around your team&apos;s workflows and
+                shipping targets.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="mt-4 inline-flex items-center justify-center rounded bg-blue-600 px-4 py-2.5 text-center font-mono text-xs font-bold text-white transition hover:bg-blue-700"
-            >
-              Start Your Project
+            <Link href="/contact" className="key key--primary mt-4 w-full sm:w-auto">
+              Start your project
             </Link>
           </div>
         </section>

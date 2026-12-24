@@ -14,124 +14,119 @@ const navigationLinks = [
 
 const serviceLinks = [
   { label: "AI Business Websites", route: "/services/ai-business-websites" },
-  { label: "AI Internal Tools", route: "/services/custom-internal-tools" },
+  { label: "Custom Internal Tools", route: "/services/custom-internal-tools" },
   { label: "Creator Infrastructure", route: "/services/creator-platforms" },
-  { label: "AI Workflow Automation", route: "/services/workflow-automation" },
+  { label: "Workflow Automation", route: "/services/workflow-automation" },
 ];
 
 const Footer = () => {
   return (
-    <footer className="w-full border-t border-neutral-200 bg-white px-2 py-12 tablet:px-[10%] laptop:px-[15%]">
-      {/* Top Grid */}
-      <div className="grid grid-cols-1 gap-10 px-4 py-4 tablet:grid-cols-2 laptop:grid-cols-4 tablet:px-5">
-        {/* Brand Column */}
-        <div className="flex flex-col space-y-4">
-          <Link
-            href="/"
-            className="inline-block w-28 overflow-hidden tablet:w-32"
-          >
-            <Image
-              src="/egostix-media-trans.png"
-              alt="Egostix Media Logo"
-              width={150}
-              height={50}
-              className="object-contain"
-            />
-          </Link>
-          <div className="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase font-medium">
-            Where Imagination Meets Intelligence
-          </div>
-          <p className="text-sm font-inter leading-relaxed text-slate-700">
-            An AI-native productized software and media studio under Egostix Engineering. We build frameworks that scale, learn, and evolve.
-          </p>
-        </div>
-
-        {/* Navigation Column */}
-        <div className="flex flex-col space-y-4">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-900">
-            Navigation
-          </h4>
-          <nav className="flex flex-col space-y-2 text-sm font-inter">
-            {navigationLinks.map((item, i) => (
-              <Link
-                key={i}
-                href={item.route}
-                className="text-slate-700 hover:text-blue-600 hover:translate-x-0.5 transition-all duration-150 ease-in-out w-fit"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        {/* Services Column */}
-        <div className="flex flex-col space-y-4">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-900">
-            Services
-          </h4>
-          <nav className="flex flex-col space-y-2 text-sm font-inter">
-            {serviceLinks.map((item, i) => (
-              <Link
-                key={i}
-                href={item.route}
-                className="text-slate-700 hover:text-blue-600 hover:translate-x-0.5 transition-all duration-150 ease-in-out w-fit"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        {/* Contact Us Column */}
-        <div className="flex flex-col space-y-4">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-900">
-            Contact Us
-          </h4>
-          <div className="flex flex-col space-y-2.5 text-sm font-inter text-slate-700">
-            <a
-              href="mailto:contact@egostix.com"
-              className="hover:text-blue-600 transition-colors duration-150 w-fit font-mono text-xs"
+    <footer className="w-full border-t border-[var(--color-rule)] bg-[var(--color-paper-2)] py-14">
+      <div className="cobalt-container space-y-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Brand Column */}
+          <div className="flex flex-col space-y-4">
+            <Link
+              href="/"
+              aria-label="Egostix Media Home"
+              className="inline-block w-32 overflow-hidden"
             >
-              contact@egostix.com
-            </a>
-            <a
-              href="tel:+917319274817"
-              className="hover:text-blue-600 transition-colors duration-150 w-fit font-mono text-xs"
-            >
-              +91 73192 74817
-            </a>
-            <p className="text-slate-600 text-xs leading-relaxed pt-1">
-              Badkulla, Nadia, West Bengal, India - 741121
+              <Image
+                src="/egostix-media-trans.png"
+                alt="Egostix Media"
+                width={150}
+                height={50}
+                className="h-auto w-full object-contain"
+              />
+            </Link>
+            <p className="text-sm font-medium text-[var(--color-ink)]">
+              Where imagination meets intelligence.
             </p>
-            <div className="pt-2">
-              <InteractiveInquiryButton label="Send an Inquiry" className="w-full sm:w-auto" />
+            <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
+              An AI-native productized software and media studio under Egostix
+              Engineering Pvt. Ltd. We build operational systems that scale.
+            </p>
+          </div>
+
+          {/* Navigation Column */}
+          <div className="flex flex-col space-y-3.5">
+            <h2 className="font-display text-sm font-semibold text-[var(--color-ink)]">
+              Navigation
+            </h2>
+            <nav aria-label="Footer navigation" className="flex flex-col space-y-2.5 text-sm">
+              {navigationLinks.map((item) => (
+                <Link
+                  key={item.route}
+                  href={item.route}
+                  className="w-fit text-[var(--color-ink-2)] cobalt-link"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Services Column */}
+          <div className="flex flex-col space-y-3.5">
+            <h2 className="font-display text-sm font-semibold text-[var(--color-ink)]">
+              Systems &amp; Services
+            </h2>
+            <nav aria-label="Footer services navigation" className="flex flex-col space-y-2.5 text-sm">
+              {serviceLinks.map((item) => (
+                <Link
+                  key={item.route}
+                  href={item.route}
+                  className="w-fit text-[var(--color-ink-2)] cobalt-link"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Contact Column */}
+          <div className="flex flex-col space-y-3.5">
+            <h2 className="font-display text-sm font-semibold text-[var(--color-ink)]">
+              Direct Contact
+            </h2>
+            <div className="flex flex-col space-y-2.5 text-sm text-[var(--color-ink-2)]">
+              <a
+                href="mailto:contact@egostix.com"
+                className="w-fit font-mono text-[13px] text-[var(--color-ink)] cobalt-link"
+              >
+                contact@egostix.com
+              </a>
+              <a
+                href="tel:+917319274817"
+                className="w-fit font-mono text-[13px] text-[var(--color-ink)] cobalt-link"
+              >
+                +91 73192 74817
+              </a>
+              <p className="pt-1 text-sm leading-relaxed text-[var(--color-muted)]">
+                Badkulla, Nadia, West Bengal, India - 741121
+              </p>
+              <div className="pt-2">
+                <InteractiveInquiryButton
+                  label="Start a Project"
+                  className="w-full sm:w-auto"
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Legal & Copyright Bar */}
-      <div className="border-t border-neutral-200 mt-8 pt-6 px-4 tablet:px-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-inter">
-        <div>
-          © {new Date().getFullYear()} Egostix Engineering Pvt. Ltd. All rights reserved.
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="font-mono text-[10px] uppercase text-slate-400">
-            An Egostix Engineering Company
-          </span>
-          <span className="text-slate-300 hidden sm:inline">|</span>
-          <Link
-            href="/privacy"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/terms"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Terms of Service
-          </Link>
+        {/* Bottom Legal Colophon */}
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule)] pt-6 text-sm text-[var(--color-muted)] sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Egostix Engineering Pvt. Ltd.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span>Egostix Media Studio</span>
+            <Link href="/privacy" className="text-[var(--color-ink-2)] cobalt-link">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="text-[var(--color-ink-2)] cobalt-link">
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -139,4 +134,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

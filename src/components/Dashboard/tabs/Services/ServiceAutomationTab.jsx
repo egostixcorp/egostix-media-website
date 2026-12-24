@@ -6,37 +6,41 @@ import { TrendingUp, MessageSquare, Activity } from "lucide-react";
 
 const ServiceAutomationTab = () => {
   const { activeClient } = useDashboard();
-  const [messagingChannel, setMessagingChannel] = useState("WhatsApp Cloud API");
-  const [syncTarget, setSyncTarget] = useState("External CRM / Database");
+  const [messagingChannel, setMessagingChannel] = useState(
+    activeClient?.config?.messagingChannel || "WhatsApp Cloud API"
+  );
+  const [syncTarget, setSyncTarget] = useState(
+    activeClient?.config?.syncTarget || "External CRM / Database"
+  );
+
+  const activeThreads = activeClient?.metrics?.activeChats || "0";
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-        <div className="space-y-1">
-          <h3 className="text-lg font-mono text-slate-900 dark:text-slate-100 font-semibold flex items-center gap-2">
-            <TrendingUp className="size-5 text-blue-700 dark:text-blue-400" />
-            Workflow Automation & Multi-Channel Messaging
-          </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl font-inter">
-            Automated messaging webhooks, bidirectional database synchronization, and background trigger pipelines for {activeClient?.name}.
-          </p>
+    <div className="space-y-6 animate-in fade-in duration-200">
+      <div className="hm-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <TrendingUp className="size-5 text-[var(--color-accent)] shrink-0" />
+          <span className="text-sm font-display font-semibold text-[var(--color-ink)]">
+            Automation workspace: {activeClient?.name || "Organization"}
+          </span>
         </div>
-        <span className="text-xs font-mono font-bold bg-green-100 dark:bg-emerald-950/50 text-green-700 dark:text-emerald-400 border border-green-200 dark:border-emerald-900/50 px-3 py-1 rounded">
-          Gateway Connected
+        <span className="text-xs font-sans font-semibold bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-accent-2)]/40 px-3 py-1 rounded-[var(--radius-input)] self-start sm:self-auto">
+          Webhook routing ready
         </span>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <div className="flex justify-between items-center border-b border-neutral-150 dark:border-slate-800 pb-2">
-            <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase flex items-center gap-2">
-              <MessageSquare className="size-4 text-blue-700 dark:text-blue-400" />
-              Omnichannel Messaging Node
-            </h4>
+        <div className="hm-card p-6 space-y-4">
+          <div className="flex flex-wrap justify-between items-center gap-2 border-b border-[var(--color-rule)] pb-3">
+            <h2 className="text-sm font-display font-semibold text-[var(--color-ink)] flex items-center gap-2">
+              <MessageSquare className="size-4 text-[var(--color-accent)]" />
+              <span>Messaging channel</span>
+            </h2>
             <select
               value={messagingChannel}
               onChange={(e) => setMessagingChannel(e.target.value)}
-              className="rounded border border-neutral-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1 text-[10px] font-mono text-slate-900 dark:text-slate-100 focus:border-blue-700 focus:outline-none"
+              aria-label="Select messaging channel"
+              className="hm-input px-2.5 py-1.5 text-xs font-sans"
             >
               <option value="WhatsApp Cloud API">WhatsApp API</option>
               <option value="Telegram Bot API">Telegram Bot</option>
@@ -44,23 +48,29 @@ const ServiceAutomationTab = () => {
               <option value="SMS / Twilio Gateway">SMS / Twilio</option>
             </select>
           </div>
-          <div className="space-y-2 text-xs font-mono text-slate-700 dark:text-slate-300">
-            <p>Active Channel: {messagingChannel}</p>
-            <p>Auto-Reply AI Concierge: Enabled (Real-Time)</p>
-            <p>Dispatches Handled Today: 142 events</p>
-          </div>
+          <dl className="space-y-2 text-xs text-[var(--color-ink-2)]">
+            <div className="flex justify-between gap-2">
+              <dt className="text-[var(--color-muted)]">Active channel</dt>
+              <dd className="font-mono font-medium text-[var(--color-ink)]">{messagingChannel}</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[var(--color-muted)]">Active sessions</dt>
+              <dd className="font-mono font-medium text-[var(--color-ink)] tabular">{activeThreads} live</dd>
+            </div>
+          </dl>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <div className="flex justify-between items-center border-b border-neutral-150 dark:border-slate-800 pb-2">
-            <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase flex items-center gap-2">
-              <Activity className="size-4 text-blue-700 dark:text-blue-400" />
-              External System & Database Sync
-            </h4>
+        <div className="hm-card p-6 space-y-4">
+          <div className="flex flex-wrap justify-between items-center gap-2 border-b border-[var(--color-rule)] pb-3">
+            <h2 className="text-sm font-display font-semibold text-[var(--color-ink)] flex items-center gap-2">
+              <Activity className="size-4 text-[var(--color-accent)]" />
+              <span>External database sync</span>
+            </h2>
             <select
               value={syncTarget}
               onChange={(e) => setSyncTarget(e.target.value)}
-              className="rounded border border-neutral-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1 text-[10px] font-mono text-slate-900 dark:text-slate-100 focus:border-blue-700 focus:outline-none"
+              aria-label="Select database sync target"
+              className="hm-input px-2.5 py-1.5 text-xs font-sans"
             >
               <option value="External CRM / Database">CRM / Cloud Database</option>
               <option value="EHR / Health Records">EHR / Medical Records</option>
@@ -68,11 +78,16 @@ const ServiceAutomationTab = () => {
               <option value="Custom REST Webhook">Custom REST Gateway</option>
             </select>
           </div>
-          <div className="space-y-2 text-xs font-mono text-slate-700 dark:text-slate-300">
-            <p>Sync Destination: {syncTarget}</p>
-            <p>Security & Encryption: TLS 1.3 / AES-256 (Passed)</p>
-            <p>Sync Frequency: Real-Time WebSockets & Webhooks</p>
-          </div>
+          <dl className="space-y-2 text-xs text-[var(--color-ink-2)]">
+            <div className="flex justify-between gap-2">
+              <dt className="text-[var(--color-muted)]">Sync target</dt>
+              <dd className="font-mono font-medium text-[var(--color-ink)]">{syncTarget}</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[var(--color-muted)]">Transport security</dt>
+              <dd className="font-mono font-medium text-[var(--color-ink)]">TLS 1.3 / AES-256</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </div>

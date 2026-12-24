@@ -1,62 +1,41 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, ArrowRight, Building2, MapPin } from "lucide-react";
-import InteractiveInquiryButton from "@/components/ui/InteractiveInquiryButton";
+import { ArrowRight } from "lucide-react";
 
 const ContactCtaSection = () => {
   return (
-    <section className="w-full border-t border-neutral-200 bg-white py-20 px-6 font-inter">
-      <div className="mx-auto max-w-6xl rounded-2xl border border-neutral-300 bg-neutral-50/80 p-8 tablet:p-12 shadow-sm">
-        <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-          {/* Left Column: Headline, Summary & Company Information */}
-          <div className="space-y-6">
-            <div className="space-y-3">
-              <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-semibold">
-                Get In Touch
-              </p>
-              <h2 className="text-2xl tablet:text-4xl font-mono tracking-tight text-slate-900 leading-tight">
-                Ready to engineer your operational infrastructure?
-              </h2>
-              <p className="text-sm tablet:text-base font-inter text-slate-600 leading-relaxed">
-                Connect with our engineering team to outline your workflow bottlenecks, scope custom tools, and map out a fixed-timeline prototype.
-              </p>
-            </div>
-
-            {/* Key Company Details Row */}
-            <div className="grid gap-4 sm:grid-cols-2 pt-4 border-t border-neutral-200/80 text-xs font-mono text-slate-700">
-              <div className="flex items-center gap-2.5">
-                <Building2 className="size-4 shrink-0 text-blue-600" />
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Entity</span>
-                  <span className="font-semibold text-slate-900">Egostix Media</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Mail className="size-4 shrink-0 text-blue-600" />
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Direct Email</span>
-                  <a
-                    href="mailto:contact@egostix.com"
-                    className="font-semibold text-blue-600 hover:underline"
-                  >
-                    contact@egostix.com
-                  </a>
-                </div>
-              </div>
+    <section
+      aria-labelledby="contact-cta-heading"
+      className="w-full graphite-band border-t border-[var(--color-rule)] py-20 lg:py-24"
+    >
+      <div className="cobalt-container">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-4 lg:col-span-8">
+            <h2
+              id="contact-cta-heading"
+              className="font-display text-[clamp(2rem,1.45rem+1.7vw,3rem)] font-semibold leading-[1.08] tracking-[var(--tracking-display)] text-[var(--color-graphite-ink)]"
+            >
+              Scope a working prototype in 24 hours.
+            </h2>
+            <p className="max-w-2xl text-base leading-relaxed text-[var(--color-graphite-muted)]">
+              Share the manual workflow, outdated website, or internal tool
+              bottleneck slowing down your team. Our engineers respond directly
+              with a fixed sprint timeline and quote.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm text-[var(--color-graphite-muted)]">
+              <span className="font-mono text-[13px] text-[var(--color-accent-2)]">
+                contact@egostix.com
+              </span>
+              <span className="font-mono text-[13px]">+91 73192 74817</span>
+              <span>Response within 24 hours</span>
             </div>
           </div>
 
-          {/* Right Column: Interactive Subtle Button & SLA Note */}
-          <div className="flex flex-col items-start md:items-end justify-center gap-4 space-y-2 border-t md:border-t-0 md:border-l border-neutral-200 pt-6 md:pt-0 md:pl-8">
-            <InteractiveInquiryButton
-              href="/contact"
-              label="Go to Contact Page"
-              className="w-full sm:w-auto px-6 py-3 text-sm"
-            />
-            <p className="text-[11px] font-mono text-slate-500 text-left md:text-right">
-              Typical response SLA: Within 24 hours
-            </p>
+          <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+            <Link href="/contact" className="key key--primary w-full sm:w-auto">
+              <span>Discuss your project</span>
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
         </div>
       </div>

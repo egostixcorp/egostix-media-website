@@ -222,27 +222,14 @@ export default function SystemSettingsTab() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
-      {/* Context Banner */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-neutral-200 dark:border-slate-800 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/50 text-blue-700 dark:text-blue-400">
-              <Settings className="size-5" />
-            </span>
-            <h3 className="text-xl font-mono text-slate-900 dark:text-slate-100 font-bold">
-              System Settings & Infrastructure Control
-            </h3>
-          </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl font-inter leading-relaxed">
-            Manage administrative permissions, configure Agile Plan It sprint rules, audit live team access, and execute real-world gateway health diagnostics.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="px-3 py-1.5 rounded-lg text-xs font-mono font-bold border bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 flex items-center gap-2">
-            <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Environment: Production Live</span>
-          </div>
+    <div className="space-y-6 animate-in fade-in duration-200">
+      {/* Compact Environment Status Strip */}
+      <div className="hm-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs font-sans font-medium text-[var(--color-ink-2)]">
+          Infrastructure &amp; gateway controls
+        </span>
+        <div className="px-3 py-1 rounded-[var(--radius-input)] text-xs font-sans font-semibold border bg-[var(--color-accent-wash)] text-[var(--color-accent)] border-[var(--color-accent-2)]/40">
+          Environment: Production
         </div>
       </div>
 
@@ -259,31 +246,31 @@ export default function SystemSettingsTab() {
       {/* Grid: Section 1 (Team Directory) & Section 2 (Plan It & Sprint Infrastructure) */}
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Section 1: Real Owners & Staff Access Directory */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-6 flex flex-col justify-between">
+        <div className="hm-card p-6 space-y-6 flex flex-col justify-between">
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-slate-800 pb-3">
-              <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                <Users className="size-4 text-blue-700 dark:text-blue-400" />
-                Owners & Staff Access Directory
+            <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+              <h4 className="text-xs font-display font-bold text-[var(--color-ink)] uppercase tracking-wider flex items-center gap-2">
+                <Users className="size-4 text-[var(--color-accent)]" />
+                Owners &amp; Staff Access Directory
               </h4>
-              <span className="text-[10px] font-mono bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 px-2 py-0.5 rounded font-bold border border-blue-200 dark:border-blue-900/50">
+              <span className="text-[10px] font-mono bg-[var(--color-accent-wash)] text-[var(--color-accent)] px-2 py-0.5 rounded-[var(--radius-input)] font-bold border border-[var(--color-accent-2)]/40">
                 {teamMembers.length} Active {teamMembers.length === 1 ? "Member" : "Members"}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 font-inter">
+            <p className="text-xs text-[var(--color-ink-2)] font-sans">
               Live accounts with administrative access to global leads, client portal management, and engineering telemetry.
             </p>
 
             <div className="space-y-3 font-mono text-xs">
               {isLoadingTeam ? (
-                <div className="py-8 text-center text-slate-400 flex items-center justify-center gap-2">
-                  <RefreshCw className="size-4 animate-spin text-blue-600 dark:text-blue-400" />
+                <div className="py-8 text-center text-[var(--color-muted)] flex items-center justify-center gap-2">
+                  <RefreshCw className="size-4 animate-spin text-[var(--color-accent)]" />
                   <span className="text-xs font-mono">Loading real-world team profiles...</span>
                 </div>
               ) : teamMembers.length === 0 ? (
-                <div className="p-4 rounded-lg border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-slate-800/40 text-center space-y-1">
-                  <p className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">No additional staff provisioned</p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-inter">
+                <div className="hm-well p-4 text-center space-y-1">
+                  <p className="text-xs font-mono font-bold text-[var(--color-ink)]">No additional staff provisioned</p>
+                  <p className="text-[10px] text-[var(--color-muted)] font-sans">
                     Your authenticated account is currently the primary administrative node.
                   </p>
                 </div>
@@ -291,22 +278,22 @@ export default function SystemSettingsTab() {
                 teamMembers.map((member) => (
                   <div
                     key={member.id}
-                    className="p-3.5 rounded-lg border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-slate-800/60 flex items-center justify-between"
+                    className="hm-well p-3.5 flex items-center justify-between"
                   >
                     <div className="space-y-0.5">
-                      <div className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                        <Shield className={`size-3.5 ${member.role === "owner" ? "text-blue-600 dark:text-blue-400" : "text-purple-600 dark:text-purple-400"}`} />
+                      <div className="font-bold text-[var(--color-ink)] flex items-center gap-1.5">
+                        <Shield className="size-3.5 text-[var(--color-accent)]" />
                         <span>{member.email}</span>
                       </div>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-inter">
+                      <p className="text-[10px] text-[var(--color-ink-2)] font-sans">
                         Name: {member.full_name || "Egostix Engineer"} &bull; Role: {member.role === "owner" ? "Agency Owner (Full Admin)" : "Staff Engineer / Operations"}
                       </p>
                     </div>
                     <span
-                      className={`text-[9px] font-bold px-2 py-0.5 rounded border ${
+                      className={`text-[9px] font-bold px-2 py-0.5 rounded-[var(--radius-input)] border ${
                         member.role === "owner"
-                          ? "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-900/50"
-                          : "text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-900/50"
+                          ? "bg-[var(--color-accent)] text-[var(--color-accent-ink)] border-[var(--color-accent-edge)]"
+                          : "bg-[var(--color-accent-wash)] text-[var(--color-accent)] border-[var(--color-accent-2)]/40"
                       }`}
                     >
                       {member.role === "owner" ? "Active Owner" : "Staff Access"}
@@ -317,60 +304,60 @@ export default function SystemSettingsTab() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-neutral-100 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+          <div className="pt-4 border-t border-[var(--color-rule)] text-[11px] font-mono text-[var(--color-ink-2)] flex items-center gap-2">
+            <CheckCircle2 className="size-4 text-[var(--color-accent)]" />
             <span>Role Permissions Synced Real-Time with Supabase RLS Policies</span>
           </div>
         </div>
 
         {/* Section 2: Plan It & Sprint Infrastructure Management */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-6 flex flex-col justify-between">
+        <div className="hm-card p-6 space-y-6 flex flex-col justify-between">
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-slate-800 pb-3">
-              <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                <Trello className="size-4 text-blue-700 dark:text-blue-400" />
+            <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+              <h4 className="text-xs font-display font-bold text-[var(--color-ink)] uppercase tracking-wider flex items-center gap-2">
+                <Trello className="size-4 text-[var(--color-accent)]" />
                 Plan It &amp; Sprint Infrastructure
               </h4>
               <Link
                 href="/dashboard/plan-it"
-                className="text-[10px] font-mono bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 px-2 py-0.5 rounded font-bold border border-blue-200 dark:border-blue-900/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 flex items-center gap-1 transition"
+                className="text-[10px] font-mono bg-[var(--color-accent-wash)] text-[var(--color-accent)] px-2 py-0.5 rounded-[var(--radius-input)] font-bold border border-[var(--color-accent-2)]/40 hover:opacity-90 flex items-center gap-1 transition"
               >
                 <span>Open Board</span>
                 <ArrowRight className="size-3" />
               </Link>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 font-inter">
-              Live agile sprint task counters from your Supabase <code className="text-[11px] bg-neutral-100 dark:bg-slate-800 px-1 py-0.5 rounded text-blue-700 dark:text-blue-400">kanban_tasks</code> database table and workflow settings.
+            <p className="text-xs text-[var(--color-ink-2)] font-sans">
+              Live agile sprint task counters from your Supabase <code className="text-[11px] bg-[var(--color-paper-2)] px-1 py-0.5 rounded-[var(--radius-input)] text-[var(--color-accent)]">kanban_tasks</code> database table and workflow settings.
             </p>
 
             {/* Live Task Counters Matrix */}
             <div className="grid grid-cols-4 gap-2 text-center font-mono">
-              <div className="p-3 bg-neutral-50 dark:bg-slate-800/60 rounded-lg border border-neutral-200 dark:border-slate-700">
-                <div className="text-lg font-bold text-amber-600 dark:text-amber-400">{backlogCount}</div>
-                <div className="text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Backlog</div>
+              <div className="hm-well p-3">
+                <div className="text-lg font-bold text-[var(--color-ink)] tabular">{backlogCount}</div>
+                <div className="text-[9px] uppercase tracking-wider text-[var(--color-muted)] mt-0.5">Backlog</div>
               </div>
-              <div className="p-3 bg-neutral-50 dark:bg-slate-800/60 rounded-lg border border-neutral-200 dark:border-slate-700">
-                <div className="text-lg font-bold text-blue-600 dark:text-blue-400">{inProgressCount}</div>
-                <div className="text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">In Sprint</div>
+              <div className="hm-well p-3">
+                <div className="text-lg font-bold text-[var(--color-accent)] tabular">{inProgressCount}</div>
+                <div className="text-[9px] uppercase tracking-wider text-[var(--color-muted)] mt-0.5">In Sprint</div>
               </div>
-              <div className="p-3 bg-neutral-50 dark:bg-slate-800/60 rounded-lg border border-neutral-200 dark:border-slate-700">
-                <div className="text-lg font-bold text-purple-600 dark:text-purple-400">{inReviewCount}</div>
-                <div className="text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Review</div>
+              <div className="hm-well p-3">
+                <div className="text-lg font-bold text-[var(--color-accent-2)] tabular">{inReviewCount}</div>
+                <div className="text-[9px] uppercase tracking-wider text-[var(--color-muted)] mt-0.5">Review</div>
               </div>
-              <div className="p-3 bg-neutral-50 dark:bg-slate-800/60 rounded-lg border border-neutral-200 dark:border-slate-700">
-                <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{doneCount}</div>
-                <div className="text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Done</div>
+              <div className="hm-well p-3">
+                <div className="text-lg font-bold text-[var(--color-accent)] tabular">{doneCount}</div>
+                <div className="text-[9px] uppercase tracking-wider text-[var(--color-muted)] mt-0.5">Done</div>
               </div>
             </div>
 
             {/* Sprint Configuration Form */}
-            <form onSubmit={handleSaveSprintSettings} className="space-y-3 pt-2 font-inter text-xs">
-              <div className="flex items-center justify-between p-3 rounded-lg border border-neutral-200 dark:border-slate-700 bg-neutral-50 dark:bg-slate-800/40">
+            <form onSubmit={handleSaveSprintSettings} className="space-y-3 pt-2 font-sans text-xs">
+              <div className="hm-well flex items-center justify-between p-3">
                 <div>
-                  <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 block text-xs">
+                  <span className="font-mono font-semibold text-[var(--color-ink)] block text-xs">
                     Client Task Submission Portal
                   </span>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-inter">
+                  <p className="text-[10px] text-[var(--color-ink-2)] font-sans">
                     Allow authenticated client portal users to submit new backlog tickets directly to Plan It.
                   </p>
                 </div>
@@ -378,18 +365,18 @@ export default function SystemSettingsTab() {
                   type="checkbox"
                   checked={allowClientTaskCreation}
                   onChange={(e) => setAllowClientTaskCreation(e.target.checked)}
-                  className="size-4 rounded border-neutral-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  className="size-4 rounded border-[var(--color-rule-2)] text-[var(--color-accent)] focus:ring-[var(--color-accent)] cursor-pointer"
                 />
               </div>
 
               <div className="flex items-center justify-between gap-4">
-                <label className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0">
+                <label className="font-mono text-xs font-semibold text-[var(--color-ink-2)] shrink-0">
                   Default Task Priority:
                 </label>
                 <select
                   value={defaultTaskPriority}
                   onChange={(e) => setDefaultTaskPriority(e.target.value)}
-                  className="rounded-lg border border-neutral-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100 focus:border-blue-700 focus:outline-none"
+                  className="hm-input px-3 py-1.5 font-mono text-xs"
                 >
                   <option value="low">Low Priority</option>
                   <option value="medium">Medium Priority</option>
@@ -398,27 +385,27 @@ export default function SystemSettingsTab() {
                 </select>
                 <button
                   type="submit"
-                  className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-mono text-xs font-bold transition shadow-xs"
+                  className="hm-btn-primary px-3 py-1.5 font-mono text-xs font-bold"
                 >
                   Save Sprint Rules
                 </button>
               </div>
 
               {sprintSettingsSaved && (
-                <div className="p-2 rounded bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-[11px] font-mono flex items-center gap-1.5">
-                  <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <div className="p-2 rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] border border-[var(--color-accent-2)]/50 text-[var(--color-accent)] text-[11px] font-mono flex items-center gap-1.5">
+                  <Check className="size-3.5 text-[var(--color-accent)]" />
                   <span>Sprint workflow rules synchronized successfully!</span>
                 </div>
               )}
             </form>
           </div>
 
-          <div className="pt-4 border-t border-neutral-100 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between">
+          <div className="pt-4 border-t border-[var(--color-rule)] text-[11px] font-mono text-[var(--color-ink-2)] flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Layers className="size-3.5 text-blue-600 dark:text-blue-400" />
+              <Layers className="size-3.5 text-[var(--color-accent)]" />
               <span>Total Active Tasks: {totalTasks} across {clients.length} tenants</span>
             </span>
-            <Link href="/dashboard/plan-it" className="text-blue-700 dark:text-blue-400 font-bold hover:underline flex items-center gap-1">
+            <Link href="/dashboard/plan-it" className="text-[var(--color-accent)] font-bold hover:underline flex items-center gap-1">
               <span>View Kanban</span>
               <ArrowRight className="size-3" />
             </Link>
@@ -427,28 +414,28 @@ export default function SystemSettingsTab() {
       </div>
 
       {/* Section 3: Real-World Gateway Health & Diagnostic Testers */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
-        <div className="flex items-center justify-between border-b border-neutral-100 dark:border-slate-800 pb-3">
+      <div className="hm-card p-6 space-y-6">
+        <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
           <div className="flex items-center gap-2">
-            <Zap className="size-4 text-amber-600 dark:text-amber-400" />
-            <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
+            <Zap className="size-4 text-[var(--color-accent)]" />
+            <h4 className="text-xs font-display font-bold text-[var(--color-ink)] uppercase tracking-wider">
               Live Infrastructure Gateway Diagnostics
             </h4>
           </div>
-          <span className="text-[10px] font-mono bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded font-bold border border-emerald-200 dark:border-emerald-900/50">
+          <span className="text-[10px] font-mono bg-[var(--color-accent-wash)] text-[var(--color-accent)] px-2 py-0.5 rounded-[var(--radius-input)] font-bold border border-[var(--color-accent-2)]/40">
             Live Diagnostic Gateways
           </span>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
           {/* Supabase DB Query Gateway Tester */}
-          <div className="p-4 rounded-lg border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-slate-800/60 flex flex-col justify-between space-y-3">
+          <div className="hm-well p-4 flex flex-col justify-between space-y-3">
             <div className="space-y-1">
-              <div className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-xs font-mono">
-                <Database className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <div className="font-bold text-[var(--color-ink)] flex items-center gap-2 text-xs font-mono">
+                <Database className="size-4 text-[var(--color-accent)]" />
                 <span>Supabase Database Ping</span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-inter">
+              <p className="text-[11px] text-[var(--color-ink-2)] font-sans">
                 Measure live round-trip latency to your Postgres database cluster.
               </p>
             </div>
@@ -456,70 +443,70 @@ export default function SystemSettingsTab() {
             <button
               onClick={handleTestDbGateway}
               disabled={isTestingDb}
-              className="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-mono font-bold text-xs transition disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
+              className="hm-btn-secondary w-full py-2 px-3 font-mono font-bold text-xs disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
               {isTestingDb ? <RefreshCw className="size-3.5 animate-spin" /> : <Play className="size-3.5" />}
               <span>Ping Database</span>
             </button>
 
             {dbStatus && (
-              <p className="text-[10px] font-mono text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 p-2 rounded border border-neutral-200 dark:border-slate-700">
+              <p className="hm-input text-[10px] font-mono text-[var(--color-ink)] p-2">
                 {dbStatus}
               </p>
             )}
           </div>
 
           {/* Resend Email Gateway Tester */}
-          <div className="p-4 rounded-lg border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-slate-800/60 flex flex-col justify-between space-y-3">
+          <div className="hm-well p-4 flex flex-col justify-between space-y-3">
             <div className="space-y-1">
-              <div className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-xs font-mono">
-                <Mail className="size-4 text-blue-600 dark:text-blue-400" />
+              <div className="font-bold text-[var(--color-ink)] flex items-center gap-2 text-xs font-mono">
+                <Mail className="size-4 text-[var(--color-accent)]" />
                 <span>Resend Email Gateway</span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-inter">
-                Send a real test notification dispatch to <strong className="text-slate-800 dark:text-slate-200">{currentUser?.email || "your email"}</strong>.
+              <p className="text-[11px] text-[var(--color-ink-2)] font-sans">
+                Send a real test notification dispatch to <strong className="text-[var(--color-ink)]">{currentUser?.email || "your email"}</strong>.
               </p>
             </div>
 
             <button
               onClick={handleTestEmailGateway}
               disabled={isTestingEmail}
-              className="w-full py-2 px-3 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-mono font-bold text-xs transition disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
+              className="hm-btn-primary w-full py-2 px-3 font-mono font-bold text-xs disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
               {isTestingEmail ? <RefreshCw className="size-3.5 animate-spin" /> : <Play className="size-3.5" />}
               <span>Test Email Send</span>
             </button>
 
             {emailStatus && (
-              <p className="text-[10px] font-mono text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 p-2 rounded border border-neutral-200 dark:border-slate-700">
+              <p className="hm-input text-[10px] font-mono text-[var(--color-ink)] p-2">
                 {emailStatus}
               </p>
             )}
           </div>
 
           {/* Storage Bucket Gateway Tester */}
-          <div className="p-4 rounded-lg border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-slate-800/60 flex flex-col justify-between space-y-3">
+          <div className="hm-well p-4 flex flex-col justify-between space-y-3">
             <div className="space-y-1">
-              <div className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 text-xs font-mono">
-                <HardDrive className="size-4 text-purple-600 dark:text-purple-400" />
+              <div className="font-bold text-[var(--color-ink)] flex items-center gap-2 text-xs font-mono">
+                <HardDrive className="size-4 text-[var(--color-accent)]" />
                 <span>Supabase Storage Bucket</span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-inter">
-                Verify asset storage bucket read/write permissions & health.
+              <p className="text-[11px] text-[var(--color-ink-2)] font-sans">
+                Verify asset storage bucket read/write permissions &amp; health.
               </p>
             </div>
 
             <button
               onClick={handleTestStorageGateway}
               disabled={isTestingStorage}
-              className="w-full py-2 px-3 rounded-lg bg-purple-700 hover:bg-purple-800 dark:bg-purple-600 dark:hover:bg-purple-500 text-white font-mono font-bold text-xs transition disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
+              className="hm-btn-primary w-full py-2 px-3 font-mono font-bold text-xs disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
               {isTestingStorage ? <RefreshCw className="size-3.5 animate-spin" /> : <Play className="size-3.5" />}
               <span>Check Storage Bucket</span>
             </button>
 
             {storageStatus && (
-              <p className="text-[10px] font-mono text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 p-2 rounded border border-neutral-200 dark:border-slate-700">
+              <p className="hm-input text-[10px] font-mono text-[var(--color-ink)] p-2">
                 {storageStatus}
               </p>
             )}
@@ -528,35 +515,35 @@ export default function SystemSettingsTab() {
       </div>
 
       {/* Terminal / Live Real-World Telemetry Event Console */}
-      <div className="bg-slate-950 rounded-xl border border-slate-800 p-6 shadow-md space-y-3 font-mono text-xs text-slate-300">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-          <div className="flex items-center gap-2 text-slate-100 font-bold">
-            <Terminal className="size-4 text-blue-400" />
+      <div className="bg-[var(--color-graphite)] rounded-[var(--radius-card)] border border-[var(--color-rule-2)] p-6 space-y-3 font-mono text-xs text-[var(--color-graphite-ink)]">
+        <div className="flex items-center justify-between border-b border-[var(--color-rule-2)]/40 pb-3">
+          <div className="flex items-center gap-2 font-bold">
+            <Terminal className="size-4 text-[var(--color-accent-2)]" />
             <span>System Telemetry &amp; Gateway Audit Console</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLogs([{ id: Date.now(), time: new Date().toLocaleTimeString(), text: "Console cleared.", type: "info" }])}
-              className="text-[10px] text-slate-400 hover:text-slate-200 underline"
+              className="text-[10px] text-[var(--color-graphite-muted)] hover:text-[var(--color-graphite-ink)] underline"
             >
               Clear Console
             </button>
-            <span className="text-[10px] text-slate-500">&bull; Live Event Feed</span>
+            <span className="text-[10px] text-[var(--color-graphite-muted)]">&bull; Live Event Feed</span>
           </div>
         </div>
         <div className="space-y-1.5 max-h-48 overflow-y-auto font-mono text-[11px]">
           {logs.map((log) => (
             <div key={log.id} className="flex items-start gap-3">
-              <span className="text-slate-500 shrink-0">[{log.time}]</span>
+              <span className="text-[var(--color-graphite-muted)] shrink-0">[{log.time}]</span>
               <span
                 className={
                   log.type === "success"
-                    ? "text-emerald-400"
+                    ? "text-[var(--color-accent-2)]"
                     : log.type === "error"
                     ? "text-red-400"
                     : log.type === "warning"
-                    ? "text-amber-400"
-                    : "text-slate-200"
+                    ? "text-[var(--color-accent-2)]"
+                    : "text-[var(--color-graphite-ink)]"
                 }
               >
                 {log.text}

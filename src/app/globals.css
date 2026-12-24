@@ -1,88 +1,401 @@
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: cobalt (restrained) · built: egostix-media-website · redesign: full */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cobalt paper, cut-corner cards, keycap buttons & real case studies replace AI template eyebrows and mono-costume */
+@import "./tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 6.5%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 6.5%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 12%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
+  html,
   body {
-    @apply bg-background text-foreground;
+    overflow-x: clip;
+    width: 100%;
+    scroll-padding-top: 76px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-synthesis: none;
+    scrollbar-color: var(--color-rule-2) transparent;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-wash);
+    color: var(--color-ink);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-focus);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Instant accessible focus ring across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
-.red {
-  border: 1px solid red;
+
+@layer components {
+  .cobalt-container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Cobalt Keycap Tactile Controls */
+  .key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: var(--rule-hair) solid var(--color-rule-2);
+    border-radius: var(--radius-input);
+    padding: 0 var(--space-lg);
+    min-height: 46px;
+    background-color: var(--color-key-face);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: var(--shadow-key);
+    transition:
+      transform var(--dur-micro) var(--ease-out),
+      box-shadow var(--dur-micro) var(--ease-out),
+      background-color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out);
+  }
+
+  .key:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--color-accent);
+  }
+
+  .key:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-key-press);
+  }
+
+  .key:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .key--primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent-edge);
+    color: var(--color-accent-ink);
+    box-shadow: var(--shadow-key-accent);
+  }
+
+  .key--primary:hover:not(:disabled) {
+    background-color: var(--color-accent-deep);
+    border-color: var(--color-accent-edge);
+  }
+
+  .key--sm {
+    min-height: 38px;
+    padding: 0 var(--space-md);
+    font-size: 0.875rem;
+  }
+
+  /* Cut-corner architectural surfaces */
+  .cut {
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-card);
+  }
+
+  .cut-well {
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper-2);
+  }
+
+  @supports (corner-shape: bevel) {
+    .cut,
+    .cut-well {
+      border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+      corner-shape: bevel round bevel round;
+    }
+  }
+
+  /* Graphite dark structural band */
+  .graphite-band {
+    background-color: var(--color-graphite);
+    color: var(--color-graphite-ink);
+  }
+
+  .graphite-band h2,
+  .graphite-band h3,
+  .graphite-band h4 {
+    color: var(--color-graphite-ink);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cobalt-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule-2);
+    text-underline-offset: 0.22em;
+    transition:
+      color var(--dur-micro) var(--ease-out),
+      text-decoration-color var(--dur-micro) var(--ease-out);
+  }
+
+  .cobalt-link:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  /* Studio Proof Sheet overrides when Proposal B is active */
+  [data-hallmark="studio"] .cut,
+  [data-hallmark="studio"] .cut-well {
+    border-radius: 3px;
+    corner-shape: round;
+    position: relative;
+  }
+
+  [data-hallmark="studio"] .cut::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-ink), var(--color-ink)) 0 6px / 8px 1px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) 6px 0 / 1px 8px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) 100% 6px / 8px 1px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) calc(100% - 6px) 0 / 1px 8px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) 0 calc(100% - 6px) / 8px 1px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) 6px 100% / 1px 8px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) 100% calc(100% - 6px) / 8px 1px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) calc(100% - 6px) 100% / 1px 8px no-repeat;
+    opacity: 0.45;
+  }
+
+  [data-hallmark="studio"] h1,
+  [data-hallmark="studio"] h2,
+  [data-hallmark="studio"] h3 {
+    font-weight: 400;
+  }
+
+  [data-hallmark="studio"] .key {
+    border-radius: 2px;
+    border-color: var(--color-ink);
+    position: relative;
+  }
+
+  [data-hallmark="studio"] .studio-proof-bg {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--color-ink) 18%, transparent) 1px,
+      transparent 1.4px
+    );
+    background-size: 24px 24px;
+  }
+
+  /* Newsprint Broadsheet overrides when Proposal C is active */
+  [data-hallmark="newsprint"] .cut,
+  [data-hallmark="newsprint"] .cut-well,
+  [data-hallmark="newsprint"] .hm-card,
+  [data-hallmark="newsprint"] .hm-well {
+    border-radius: 0;
+    corner-shape: round;
+    box-shadow: none;
+    border-color: var(--color-rule-2);
+  }
+
+  [data-hallmark="newsprint"] h1,
+  [data-hallmark="newsprint"] h2,
+  [data-hallmark="newsprint"] h3 {
+    font-weight: 700;
+  }
+
+  [data-hallmark="newsprint"] .key {
+    border-radius: 0;
+    box-shadow: none;
+    border-color: var(--color-ink);
+  }
+
+  [data-hallmark="newsprint"] .key--primary {
+    border-color: var(--color-accent-edge);
+  }
+
+  [data-hallmark="newsprint"] .rule--double {
+    border-top: 1px solid var(--color-rule-2);
+    border-bottom: 3px double var(--color-rule-2);
+  }
+
+  /* Editorial Magazine overrides when Proposal D is active */
+  [data-hallmark="editorial"] .cut,
+  [data-hallmark="editorial"] .hm-card {
+    border-radius: 0;
+    corner-shape: round;
+    box-shadow: none;
+    border-color: var(--color-rule);
+    border-top: 4px solid var(--color-ink);
+  }
+
+  [data-hallmark="editorial"] .cut-well,
+  [data-hallmark="editorial"] .hm-well {
+    border-radius: 0;
+    corner-shape: round;
+    border-color: var(--color-rule);
+  }
+
+  [data-hallmark="editorial"] h1,
+  [data-hallmark="editorial"] h2,
+  [data-hallmark="editorial"] h3 {
+    font-weight: 800;
+    font-variation-settings: "wdth" 75, "opsz" 96;
+  }
+
+  [data-hallmark="editorial"] .key {
+    border-radius: 0;
+    box-shadow: none;
+    border-color: var(--color-ink);
+  }
+
+  [data-hallmark="editorial"] .key--primary {
+    border-color: var(--color-accent-edge);
+  }
+
+  /* Grid Media Agency overrides when Proposal E is active (stroke-free flat surfaces) */
+  [data-hallmark="grid"] .cut,
+  [data-hallmark="grid"] .hm-card {
+    border-radius: 0;
+    corner-shape: round;
+    border-color: transparent;
+    background-color: var(--color-paper-2);
+    box-shadow: none;
+  }
+
+  [data-hallmark="grid"] .cut-well,
+  [data-hallmark="grid"] .hm-well {
+    border-radius: 0;
+    corner-shape: round;
+    border-color: transparent;
+    background-color: var(--color-paper-3);
+    box-shadow: none;
+  }
+
+  [data-hallmark="grid"] h1,
+  [data-hallmark="grid"] h2,
+  [data-hallmark="grid"] h3 {
+    font-weight: 700;
+  }
+
+  [data-hallmark="grid"] .key {
+    border-radius: 0;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  /* Semantic surfaces shared across Marketing & Dashboard modules */
+  .hm-card {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hm-well {
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+
+  .hm-input {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border: var(--rule-hair) solid var(--color-rule-2);
+    border-radius: var(--radius-input);
+  }
+
+  .hm-input::placeholder {
+    color: var(--color-muted);
+  }
+
+  .hm-btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    border: var(--rule-hair) solid var(--color-accent-edge);
+    border-radius: var(--radius-input);
+    transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+  }
+
+  .hm-btn-primary:hover:not(:disabled) {
+    background-color: var(--color-accent-deep);
+  }
+
+  .hm-btn-secondary {
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+    border: var(--rule-hair) solid var(--color-rule-2);
+    border-radius: var(--radius-input);
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+
+  .hm-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-paper-3);
+    border-color: var(--color-accent);
+  }
+
+  /* Ensure logo watermark pill stays crisp in any dark theme */
+  .dark header a[aria-label="Egostix Media Home"],
+  .dark footer a[aria-label="Egostix Media Home"],
+  .dark aside a[href="/"] {
+    background-color: oklch(97% 0.004 250);
+    padding: 4px 10px;
+    border-radius: var(--radius-input);
+  }
 }
+
 @keyframes marquee {
   0% {
     transform: translateX(0);
@@ -94,4 +407,10 @@
 
 .animate-marquee {
   animation: marquee 25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }

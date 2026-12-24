@@ -10,22 +10,25 @@ const WorkSection = ({
   showWorkKpis = false,
   showWorkTechTags = false,
 }) => {
-  const [viewMode, setViewMode] = useState("grid"); // "grid" or "list"
+  const [viewMode, setViewMode] = useState("grid");
   const [allProjects, setAllProjects] = useState(projects);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedCustom = sessionStorage.getItem("egostix_session_custom_projects");
       if (savedCustom) {
-        const parsedCustom = JSON.parse(savedCustom);
-        // Merge without duplicates (using slug as unique identifier)
-        const merged = [...projects];
-        parsedCustom.forEach((customProj) => {
-          if (!merged.some((p) => p.slug === customProj.slug)) {
-            merged.unshift(customProj); // Prepend custom/dynamic projects
-          }
-        });
-        setAllProjects(merged);
+        try {
+          const parsedCustom = JSON.parse(savedCustom);
+          const merged = [...projects];
+          parsedCustom.forEach((customProj) => {
+            if (!merged.some((p) => p.slug === customProj.slug)) {
+              merged.unshift(customProj);
+            }
+          });
+          setAllProjects(merged);
+        } catch {
+          setAllProjects(projects);
+        }
       }
     }
   }, [projects]);
@@ -34,51 +37,45 @@ const WorkSection = ({
   const realWorldProjects = visibleProjects.filter((p) => p.category === "real-world");
   const skillProjects = visibleProjects.filter((p) => p.category === "skill-display");
 
-  // Render a project card in Grid Layout
   const renderGridCard = (project) => (
     <article
       key={project.slug}
-      className="group flex flex-col justify-between overflow-hidden rounded-lg border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:shadow-md"
+      className="cut flex flex-col justify-between overflow-hidden transition-colors duration-150 hover:border-[var(--color-accent)]"
     >
       <div>
-        {/* Image Container */}
-        <div className="relative aspect-[16/9.5] w-full overflow-hidden bg-neutral-900 border-b border-neutral-200">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--color-rule)] bg-[var(--color-graphite)]">
           <Image
             src={project.image}
             alt={project.title}
             fill
             sizes="(max-w-768px) 100vw, 50vw"
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="object-cover object-top"
           />
-          <div className="absolute left-3 top-3 rounded bg-neutral-950/85 px-2 py-0.5 text-[8px] font-mono uppercase tracking-wider text-white backdrop-blur-sm z-10">
-            {project.service}
-          </div>
         </div>
 
-        {/* Content */}
-        <div className="p-6 space-y-5">
+        <div className="space-y-4 p-6">
+          <div className="flex items-center justify-between gap-2 text-sm text-[var(--color-muted)]">
+            <span className="truncate">{project.service}</span>
+            <span className="font-mono tabular shrink-0">{project.year}</span>
+          </div>
+
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500">
-              <span>{project.client}</span>
-              <span>{project.year}</span>
-            </div>
-            <h3 className="text-xl font-mono tracking-tight text-neutral-900 group-hover:text-blue-600 transition-colors">
+            <h3 className="font-display text-xl font-semibold text-[var(--color-ink)]">
               {project.title}
             </h3>
-            <p className="text-xs tablet:text-sm font-inter text-neutral-600 leading-relaxed line-clamp-3">
+            <p className="text-sm leading-relaxed text-[var(--color-ink-2)] line-clamp-3">
               {project.summary}
             </p>
           </div>
 
-          {/* Metrics Banner (Global Agency Toggle) */}
           {showWorkKpis && project.metrics && project.metrics.length > 0 && (
-            <div className="grid grid-cols-3 gap-1.5 border-y border-neutral-105 py-3 text-center">
+            <div className="grid grid-cols-3 gap-2 border-y border-[var(--color-rule)] py-3 text-center">
               {project.metrics.map((metric, idx) => (
                 <div key={idx} className="space-y-0.5">
-                  <div className="font-mono text-base font-bold text-neutral-900">
+                  <div className="font-mono text-base font-medium text-[var(--color-ink)] tabular">
                     {metric.value}
                   </div>
-                  <div className="text-[9px] font-inter text-neutral-500 leading-tight">
+                  <div className="text-xs text-[var(--color-muted)] leading-tight">
                     {metric.label}
                   </div>
                 </div>
@@ -86,13 +83,12 @@ const WorkSection = ({
             </div>
           )}
 
-          {/* Tech Tags (Global Agency Toggle) */}
           {showWorkTechTags && project.tags && project.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1.5">
               {project.tags.slice(0, 4).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded bg-neutral-50 border border-neutral-200 px-2 py-0.5 font-mono text-[9px] text-neutral-600"
+                  className="rounded border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-2)]"
                 >
                   {tag}
                 </span>
@@ -102,62 +98,56 @@ const WorkSection = ({
         </div>
       </div>
 
-      {/* Footer link */}
-      <div className="border-t border-neutral-100 p-6 pt-4">
+      <div className="flex items-center justify-between border-t border-[var(--color-rule)] px-6 py-4">
+        <span className="text-sm text-[var(--color-muted)]">
+          Client: {project.client}
+        </span>
         <Link
           href={`/work/${project.slug}`}
-          className="inline-flex items-center gap-2 font-mono text-xs font-bold text-blue-600 hover:text-blue-750 transition-colors group/link"
+          className="inline-flex items-center gap-1.5 font-display text-sm font-medium text-[var(--color-accent)] hover:underline whitespace-nowrap"
         >
-          View Case Study
-          <ArrowRight
-            size={14}
-            className="transition-transform duration-200 group-hover/link:translate-x-1"
-          />
+          <span>View case study</span>
+          <ArrowRight className="size-4" />
         </Link>
       </div>
     </article>
   );
 
-  // Render a project card in List Layout
   const renderListCard = (project) => (
     <article
       key={project.slug}
-      className="group grid grid-cols-1 md:grid-cols-[280px_1fr] overflow-hidden rounded-lg border border-neutral-200 bg-white transition-all duration-300 hover:border-blue-500 hover:shadow-md"
+      className="cut grid grid-cols-1 overflow-hidden transition-colors duration-150 hover:border-[var(--color-accent)] md:grid-cols-[280px_minmax(0,1fr)]"
     >
-      {/* Left side Image */}
-      <div className="relative aspect-[16/9.5] md:aspect-auto w-full min-h-[180px] overflow-hidden bg-neutral-900 border-b md:border-b-0 md:border-r border-neutral-200">
+      <div className="relative aspect-[16/10] w-full min-h-[190px] overflow-hidden border-b border-[var(--color-rule)] bg-[var(--color-graphite)] md:aspect-auto md:border-b-0 md:border-r">
         <Image
           src={project.image}
           alt={project.title}
           fill
           sizes="(max-w-768px) 100vw, 25vw"
-          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          className="object-cover object-top"
         />
-        <div className="absolute left-3 top-3 rounded bg-neutral-950/85 px-2 py-0.5 text-[8px] font-mono uppercase tracking-wider text-white backdrop-blur-sm z-10">
-          {project.service}
-        </div>
       </div>
 
-      {/* Right side content */}
-      <div className="p-6 flex flex-col justify-between gap-4">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500">
-            <span>{project.client} • {project.year}</span>
-            <span className="uppercase text-[9px] bg-neutral-105 font-semibold px-2 py-0.5 rounded text-neutral-600">
-              {project.category === "real-world" ? "Client Work" : "Showcase Prototype"}
+      <div className="flex flex-col justify-between gap-4 p-6">
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-muted)]">
+            <span>
+              {project.client} ({project.year})
+            </span>
+            <span className="font-medium text-[var(--color-ink-2)]">
+              {project.service}
             </span>
           </div>
-          <h3 className="text-xl font-mono tracking-tight text-neutral-900 group-hover:text-blue-600 transition-colors">
+          <h3 className="font-display text-xl font-semibold text-[var(--color-ink)]">
             {project.title}
           </h3>
-          <p className="text-xs tablet:text-sm font-inter text-neutral-600 leading-relaxed">
+          <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
             {project.summary}
           </p>
         </div>
 
-        {/* Metrics, Tags & Link in horizontal row */}
         <div
-          className={`grid gap-4 grid-cols-1 items-center border-t border-neutral-105 pt-4 ${
+          className={`grid grid-cols-1 items-center gap-4 border-t border-[var(--color-rule)] pt-4 ${
             showWorkKpis && showWorkTechTags
               ? "sm:grid-cols-[auto_1fr_auto]"
               : showWorkKpis || showWorkTechTags
@@ -165,15 +155,14 @@ const WorkSection = ({
               : "sm:grid-cols-1"
           }`}
         >
-          {/* Compact Metrics (Global Agency Toggle) */}
           {showWorkKpis && project.metrics && project.metrics.length > 0 && (
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-5">
               {project.metrics.slice(0, 2).map((metric, idx) => (
                 <div key={idx} className="space-y-0.5">
-                  <div className="font-mono text-sm font-extrabold text-neutral-950">
+                  <div className="font-mono text-sm font-semibold text-[var(--color-ink)] tabular">
                     {metric.value}
                   </div>
-                  <div className="text-[8px] font-inter text-neutral-500">
+                  <div className="text-xs text-[var(--color-muted)]">
                     {metric.label}
                   </div>
                 </div>
@@ -181,17 +170,16 @@ const WorkSection = ({
             </div>
           )}
 
-          {/* Tech Tags (Global Agency Toggle) */}
           {showWorkTechTags && project.tags && project.tags.length > 0 && (
             <div
-              className={`flex flex-wrap gap-1 justify-start ${
+              className={`flex flex-wrap justify-start gap-1.5 ${
                 showWorkKpis ? "sm:justify-center" : ""
               }`}
             >
               {project.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded bg-neutral-50 border border-neutral-200 px-2 py-0.5 font-mono text-[9px] text-neutral-600"
+                  className="rounded border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-2)]"
                 >
                   {tag}
                 </span>
@@ -199,17 +187,13 @@ const WorkSection = ({
             </div>
           )}
 
-          {/* Action Link */}
           <div className={!showWorkKpis && !showWorkTechTags ? "flex justify-end" : ""}>
             <Link
               href={`/work/${project.slug}`}
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-blue-600 hover:text-blue-750 transition-colors group/link"
+              className="inline-flex items-center gap-1.5 font-display text-sm font-medium text-[var(--color-accent)] hover:underline whitespace-nowrap"
             >
-              Case Study
-              <ArrowRight
-                size={14}
-                className="transition-transform duration-200 group-hover/link:translate-x-1"
-              />
+              <span>View case study</span>
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
@@ -218,67 +202,65 @@ const WorkSection = ({
   );
 
   return (
-    <div className="space-y-16">
-      {/* Header Section with Toggle */}
-      <section className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pt-10 border-b border-neutral-200 pb-8">
-        <div className="space-y-4 max-w-3xl">
-          <p className="text-xs font-mono uppercase tracking-normal text-blue-600">
-            Portfolio
-          </p>
-          <h1 className="text-3xl font-mono tracking-tight tablet:text-4xl laptop:text-6xl text-neutral-900">
+    <div className="space-y-14">
+      {/* Header Section with Layout Switcher */}
+      <section className="flex flex-col gap-6 border-b border-[var(--color-rule)] pb-8 pt-6 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-3xl space-y-4">
+          <h1 className="font-display text-[clamp(2.25rem,1.6rem+2.5vw,4rem)] font-semibold leading-[1.04] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
             Systems we have built.
           </h1>
-          <p className="text-sm font-inter text-neutral-600 leading-relaxed tablet:text-base">
-            Explore how we translate operations, workflows, and interfaces into custom, high-impact business systems. 
-            Our work spans client deliveries and skill showcase prototypes.
+          <p className="text-base leading-relaxed text-[var(--color-ink-2)]">
+            Production websites, custom operational tools, and automated client
+            infrastructure shipped for real businesses.
           </p>
         </div>
 
-        {/* Grid / List Layout Switcher */}
-        <div className="flex items-center bg-neutral-100 p-1 rounded-md border border-neutral-200 self-start shrink-0">
+        <div className="inline-flex shrink-0 self-start rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-1">
           <button
+            type="button"
             onClick={() => setViewMode("grid")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-medium transition-all ${
+            className={`flex items-center gap-1.5 rounded px-3 py-2 text-sm font-medium transition-colors duration-150 ${
               viewMode === "grid"
-                ? "bg-white text-neutral-950 shadow-sm"
-                : "text-neutral-500 hover:text-neutral-900"
+                ? "bg-[var(--color-paper)] text-[var(--color-ink)] shadow-sm"
+                : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
             }`}
             aria-label="Grid View"
           >
-            <LayoutGrid size={14} />
-            Grid
+            <LayoutGrid className="size-4" />
+            <span>Grid</span>
           </button>
           <button
+            type="button"
             onClick={() => setViewMode("list")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-medium transition-all ${
+            className={`flex items-center gap-1.5 rounded px-3 py-2 text-sm font-medium transition-colors duration-150 ${
               viewMode === "list"
-                ? "bg-white text-neutral-950 shadow-sm"
-                : "text-neutral-500 hover:text-neutral-900"
+                ? "bg-[var(--color-paper)] text-[var(--color-ink)] shadow-sm"
+                : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
             }`}
             aria-label="List View"
           >
-            <List size={14} />
-            List
+            <List className="size-4" />
+            <span>List</span>
           </button>
         </div>
       </section>
 
-      {/* Section 1: Real-World Deliveries */}
+      {/* Real-World Deliveries */}
       <section className="space-y-8">
         <div className="space-y-2">
-          <h2 className="text-2xl font-mono text-neutral-950 tracking-tight flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse" />
-            Client Deliveries
+          <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            Client deliveries
           </h2>
-          <p className="text-xs sm:text-sm font-inter text-neutral-500">
-            Fully deployed systems engineered to scale customer acquisition, internal tools, and operational workflows for clients.
+          <p className="text-sm text-[var(--color-ink-2)] sm:text-base">
+            Production web platforms, inventory systems, and lead automation
+            built for active businesses.
           </p>
         </div>
 
         <div
           className={
             viewMode === "grid"
-              ? "grid gap-8 md:grid-cols-2"
+              ? "grid grid-cols-1 gap-6 md:grid-cols-2"
               : "flex flex-col gap-6"
           }
         >
@@ -290,32 +272,34 @@ const WorkSection = ({
         </div>
       </section>
 
-      {/* Section 2: Skill Showcase Prototypes */}
-      <section className="space-y-8 pt-8 border-t border-neutral-200">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-mono text-neutral-950 tracking-tight flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-400" />
-            Skill Showcase Prototypes
-          </h2>
-          <p className="text-xs sm:text-sm font-inter text-neutral-500">
-            Advanced demonstration architectures and internal proof-of-concepts built to showcase our capabilities across our 4 services.
-          </p>
-        </div>
+      {/* Skill Showcase Prototypes (rendered only when public prototype entries exist) */}
+      {skillProjects.length > 0 && (
+        <section className="space-y-8 border-t border-[var(--color-rule)] pt-10">
+          <div className="space-y-2">
+            <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+              Architecture prototypes
+            </h2>
+            <p className="text-sm text-[var(--color-ink-2)] sm:text-base">
+              Reference implementations demonstrating capabilities across our four
+              core systems.
+            </p>
+          </div>
 
-        <div
-          className={
-            viewMode === "grid"
-              ? "grid gap-8 md:grid-cols-2"
-              : "flex flex-col gap-6"
-          }
-        >
-          {skillProjects.map((project) =>
-            viewMode === "grid"
-              ? renderGridCard(project)
-              : renderListCard(project)
-          )}
-        </div>
-      </section>
+          <div
+            className={
+              viewMode === "grid"
+                ? "grid grid-cols-1 gap-6 md:grid-cols-2"
+                : "flex flex-col gap-6"
+            }
+          >
+            {skillProjects.map((project) =>
+              viewMode === "grid"
+                ? renderGridCard(project)
+                : renderListCard(project)
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 };

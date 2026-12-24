@@ -1,0 +1,414 @@
+/* Hallmark v2.0.0 · tokens.css · Theme: Cobalt (modern-minimal, restrained) */
+:root {
+  /* Palette — Cobalt cool architectural paper & blue-black ink */
+  --color-paper: oklch(98.6% 0.005 250);
+  --color-paper-2: oklch(96.2% 0.008 252);
+  --color-paper-3: oklch(93% 0.011 252);
+
+  --color-ink: oklch(21% 0.028 262);
+  --color-ink-2: oklch(36% 0.022 260);
+  --color-muted: oklch(50% 0.018 258);
+
+  --color-rule: oklch(90% 0.009 252);
+  --color-rule-2: oklch(83% 0.012 252);
+
+  /* Graphite dark surface tokens (code/telemetry panels & dark mode) */
+  --color-graphite: oklch(21% 0.024 262);
+  --color-graphite-2: oklch(26.5% 0.026 262);
+  --color-graphite-ink: oklch(93% 0.010 250);
+  --color-graphite-muted: oklch(69% 0.022 256);
+
+  /* Electric Cobalt Accent & Semantics */
+  --color-accent: oklch(52% 0.19 258);
+  --color-accent-2: oklch(76% 0.13 254);
+  --color-accent-wash: oklch(95% 0.028 256);
+  --color-accent-ink: oklch(98.6% 0.005 250);
+  --color-focus: oklch(52% 0.19 258);
+  --color-accent-deep: oklch(43% 0.2 262);
+  --color-accent-edge: oklch(39% 0.16 260);
+
+  --color-error: oklch(55% 0.21 25);
+  --color-success: oklch(54% 0.16 155);
+  --color-warn: oklch(68% 0.16 75);
+
+  /* ASCII Field Glyph Tints */
+  --color-glyph-1: oklch(89% 0.025 254);
+  --color-glyph-2: oklch(81% 0.045 255);
+  --color-glyph-3: oklch(70% 0.085 256);
+  --color-glyph-4: oklch(60% 0.13 257);
+
+  --color-graphite-glyph-1: oklch(33% 0.03 262);
+  --color-graphite-glyph-2: oklch(41% 0.05 260);
+  --color-graphite-glyph-3: oklch(53% 0.1 258);
+
+  /* Keycap Control Surfaces */
+  --color-key-face: oklch(99.4% 0.003 250);
+  --color-key-edge: oklch(80% 0.016 254);
+
+  /* Typography */
+  --font-display: var(--font-familjen), "Familjen Grotesk", system-ui, sans-serif;
+  --font-body: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
+  --font-outlier: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --tracking-display: -0.028em;
+  --display-weight: 600;
+
+  /* Modular Type Scale (1.25 from 16px) */
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lead: 1.25rem;
+  --text-title: clamp(1.25rem, 1.15rem + 0.5vw, 1.5625rem);
+  --text-section: clamp(2rem, 1.5rem + 1.8vw, 3.125rem);
+  --text-display-s: clamp(2.15rem, 1.65rem + 2.1vw, 3.6rem);
+  --text-display: clamp(2.5rem, 1.8rem + 3vw, 4.75rem);
+
+  /* Spacing Scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --container: 1360px;
+  --gutter: clamp(16px, 4vw, 64px);
+  --gap-columns: 32px;
+  --section-gap-s: clamp(56px, 7vw, 96px);
+  --section-gap: clamp(72px, 9vw, 128px);
+
+  /* Shape & Geometry */
+  --radius-card: 8px;
+  --radius-input: 6px;
+  --radius-pill: 999px;
+  --cell-w: 8px;
+  --cell-h: 16px;
+  --cut: 8px;
+  --cut-l: 16px;
+  --rule-hair: 1px;
+
+  /* Elevation & Key Shadows */
+  --shadow-card: 0 1px 2px oklch(21% 0.028 262 / 0.06);
+  --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.24), inset 0 1px 0 oklch(100% 0 0 / 0.9);
+  --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(30% 0.12 260 / 0.42), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+  --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.16);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Z Layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* shadcn / Tailwind v3 Compatibility Bridge */
+  --background: 225 38% 98%;
+  --foreground: 228 45% 15%;
+  --card: 225 30% 96%;
+  --card-foreground: 228 45% 15%;
+  --popover: 225 38% 98%;
+  --popover-foreground: 228 45% 15%;
+  --primary: 224 76% 48%;
+  --primary-foreground: 225 38% 98%;
+  --secondary: 225 22% 93%;
+  --secondary-foreground: 228 32% 26%;
+  --muted: 225 30% 96%;
+  --muted-foreground: 226 16% 42%;
+  --accent: 225 22% 93%;
+  --accent-foreground: 228 45% 15%;
+  --destructive: 0 74% 48%;
+  --destructive-foreground: 225 38% 98%;
+  --border: 225 18% 89%;
+  --input: 225 18% 83%;
+  --ring: 224 76% 48%;
+  --chart-1: 224 76% 48%;
+  --chart-2: 224 68% 66%;
+  --chart-3: 228 45% 24%;
+  --chart-4: 162 60% 38%;
+  --chart-5: 38 78% 52%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --color-paper: oklch(16% 0.018 260);
+  --color-paper-2: oklch(20% 0.020 260);
+  --color-paper-3: oklch(25% 0.022 260);
+
+  --color-ink: oklch(94% 0.008 250);
+  --color-ink-2: oklch(80% 0.014 252);
+  --color-muted: oklch(68% 0.018 255);
+
+  --color-rule: oklch(29% 0.020 260);
+  --color-rule-2: oklch(38% 0.022 260);
+
+  --color-accent: oklch(64% 0.17 256);
+  --color-accent-2: oklch(78% 0.12 254);
+  --color-accent-wash: oklch(25% 0.045 258);
+  --color-accent-ink: oklch(98% 0.005 250);
+  --color-focus: oklch(72% 0.16 256);
+  --color-accent-edge: oklch(44% 0.16 260);
+
+  --color-key-face: oklch(22% 0.022 260);
+  --color-key-edge: oklch(12% 0.020 260);
+
+  --background: 228 38% 8%;
+  --foreground: 220 25% 94%;
+  --card: 228 34% 11%;
+  --card-foreground: 220 25% 94%;
+  --popover: 228 34% 11%;
+  --popover-foreground: 220 25% 94%;
+  --primary: 222 86% 62%;
+  --primary-foreground: 228 38% 8%;
+  --secondary: 228 28% 17%;
+  --secondary-foreground: 220 25% 92%;
+  --muted: 228 28% 15%;
+  --muted-foreground: 224 18% 68%;
+  --accent: 228 28% 17%;
+  --accent-foreground: 220 25% 94%;
+  --destructive: 0 65% 42%;
+  --destructive-foreground: 220 25% 96%;
+  --border: 228 24% 20%;
+  --input: 228 24% 24%;
+  --ring: 222 86% 62%;
+}
+
+/* Proposal B · Studio Proof Sheet Theme (editorial, restrained, Egostix #001BFF brand blue) */
+[data-hallmark="studio"] {
+  --color-paper: oklch(97.2% 0.006 215);
+  --color-paper-2: oklch(94% 0.009 215);
+  --color-paper-3: oklch(90.5% 0.011 215);
+
+  --color-ink: oklch(16% 0.032 250);
+  --color-ink-2: oklch(34% 0.022 245);
+  --color-muted: oklch(49% 0.018 240);
+
+  --color-rule: oklch(84% 0.010 225);
+  --color-rule-2: oklch(70% 0.015 235);
+
+  --color-accent: #001bff;
+  --color-accent-2: #3b5bff;
+  --color-accent-wash: oklch(95% 0.028 264);
+  --color-accent-ink: oklch(98.8% 0.004 250);
+  --color-focus: #001bff;
+  --color-accent-deep: #0015cc;
+  --color-accent-edge: #001099;
+
+  --color-key-face: oklch(99% 0.004 215);
+  --color-key-edge: oklch(74% 0.015 230);
+
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-ibm-plex), system-ui, sans-serif;
+  --font-outlier: var(--font-jetbrains), ui-monospace, monospace;
+  --tracking-display: -0.022em;
+  --display-weight: 400;
+
+  --radius-card: 3px;
+  --radius-input: 3px;
+  --shadow-card: none;
+  --shadow-key: 1px 2px 0 color-mix(in oklab, var(--color-ink) 10%, transparent);
+  --shadow-key-accent: 1px 2px 0 color-mix(in oklab, #001bff 28%, transparent);
+}
+
+.dark[data-hallmark="studio"] {
+  --color-paper: oklch(15% 0.018 252);
+  --color-paper-2: oklch(19% 0.020 252);
+  --color-paper-3: oklch(24% 0.022 252);
+  --color-ink: oklch(95% 0.007 240);
+  --color-ink-2: oklch(81% 0.014 245);
+  --color-muted: oklch(67% 0.016 248);
+  --color-rule: oklch(29% 0.022 252);
+  --color-rule-2: oklch(39% 0.026 254);
+  --color-accent: #2d4bff;
+  --color-accent-2: #6c84ff;
+  --color-accent-wash: oklch(26% 0.065 262);
+  --color-accent-ink: oklch(98.8% 0.004 250);
+  --color-focus: #5a74ff;
+  --color-accent-deep: #1e3cff;
+  --color-accent-edge: #152bcc;
+  --color-key-face: oklch(20% 0.020 252);
+  --color-key-edge: oklch(11% 0.016 252);
+}
+
+/* Proposal C · Newsprint Broadsheet Theme (Newspaper style, blue-ink edition accents) */
+[data-hallmark="newsprint"] {
+  --color-paper: oklch(94.8% 0.008 242);
+  --color-paper-2: oklch(91.5% 0.011 245);
+  --color-paper-3: oklch(88% 0.014 248);
+
+  --color-ink: oklch(18% 0.024 258);
+  --color-ink-2: oklch(34% 0.020 256);
+  --color-muted: oklch(47% 0.018 254);
+
+  --color-rule: oklch(81% 0.012 248);
+  --color-rule-2: oklch(52% 0.020 256);
+
+  --color-accent: oklch(41% 0.165 262);
+  --color-accent-2: oklch(58% 0.155 254);
+  --color-accent-wash: oklch(90% 0.032 255);
+  --color-accent-ink: oklch(98% 0.005 245);
+  --color-focus: oklch(41% 0.165 262);
+  --color-accent-deep: oklch(34% 0.165 264);
+  --color-accent-edge: oklch(26% 0.14 264);
+
+  --color-key-face: oklch(96.5% 0.006 242);
+  --color-key-edge: oklch(36% 0.024 258);
+
+  --font-display: var(--font-zilla), Georgia, serif;
+  --font-body: var(--font-spectral), Georgia, serif;
+  --font-outlier: var(--font-libre-franklin), system-ui, sans-serif;
+  --tracking-display: -0.018em;
+  --display-weight: 700;
+
+  --radius-card: 0px;
+  --radius-input: 0px;
+  --shadow-card: none;
+  --shadow-key: none;
+  --shadow-key-accent: none;
+}
+
+.dark[data-hallmark="newsprint"] {
+  --color-paper: oklch(15.5% 0.015 256);
+  --color-paper-2: oklch(19.5% 0.017 256);
+  --color-paper-3: oklch(24% 0.020 256);
+  --color-ink: oklch(93% 0.009 245);
+  --color-ink-2: oklch(80% 0.012 248);
+  --color-muted: oklch(67% 0.016 250);
+  --color-rule: oklch(30% 0.018 256);
+  --color-rule-2: oklch(46% 0.022 256);
+  --color-accent: oklch(64% 0.16 256);
+  --color-accent-2: oklch(76% 0.13 250);
+  --color-accent-wash: oklch(25% 0.055 258);
+  --color-accent-ink: oklch(98% 0.005 245);
+  --color-focus: oklch(72% 0.15 254);
+  --color-accent-deep: oklch(56% 0.16 258);
+  --color-accent-edge: oklch(42% 0.13 260);
+  --color-key-face: oklch(20% 0.018 256);
+  --color-key-edge: oklch(11% 0.015 256);
+}
+
+/* Proposal D · Editorial Magazine Theme (Heavy opening rule, Bricolage + Source Serif, blue signal) */
+[data-hallmark="editorial"] {
+  --color-paper: oklch(97.2% 0.005 248);
+  --color-paper-2: oklch(94.2% 0.009 250);
+  --color-paper-3: oklch(90.8% 0.012 252);
+
+  --color-ink: oklch(16% 0.022 266);
+  --color-ink-2: oklch(33% 0.020 264);
+  --color-muted: oklch(48% 0.016 260);
+
+  --color-rule: oklch(85% 0.012 255);
+  --color-rule-2: oklch(22% 0.024 266);
+
+  --color-accent: #001bff;
+  --color-accent-2: oklch(58% 0.18 255);
+  --color-accent-wash: oklch(93.5% 0.032 262);
+  --color-accent-ink: oklch(98.8% 0.004 250);
+  --color-focus: #001bff;
+  --color-accent-deep: #0014c8;
+  --color-accent-edge: #000e8f;
+
+  --color-key-face: oklch(98.5% 0.004 248);
+  --color-key-edge: oklch(24% 0.024 266);
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-source-serif), Georgia, serif;
+  --font-outlier: var(--font-jetbrains), ui-monospace, monospace;
+  --tracking-display: -0.032em;
+  --display-weight: 800;
+
+  --radius-card: 0px;
+  --radius-input: 0px;
+  --shadow-card: none;
+  --shadow-key: none;
+  --shadow-key-accent: none;
+}
+
+.dark[data-hallmark="editorial"] {
+  --color-paper: oklch(14.5% 0.016 262);
+  --color-paper-2: oklch(18.5% 0.018 262);
+  --color-paper-3: oklch(23% 0.022 262);
+  --color-ink: oklch(94.5% 0.008 248);
+  --color-ink-2: oklch(81% 0.012 250);
+  --color-muted: oklch(68% 0.016 254);
+  --color-rule: oklch(28% 0.020 262);
+  --color-rule-2: oklch(52% 0.026 260);
+  --color-accent: #3858ff;
+  --color-accent-2: oklch(76% 0.14 250);
+  --color-accent-wash: oklch(24% 0.065 264);
+  --color-accent-ink: oklch(98.8% 0.004 250);
+  --color-focus: #667eff;
+  --color-accent-deep: #2444eb;
+  --color-accent-edge: #1730b8;
+  --color-key-face: oklch(19% 0.018 262);
+  --color-key-edge: oklch(10% 0.014 262);
+}
+
+/* Proposal E · Grid Media Agency Theme (Swiss International, stroke-free tonal wells, Ultramarine + Cyan Blue) */
+[data-hallmark="grid"] {
+  --color-paper: oklch(98% 0.004 250);
+  --color-paper-2: oklch(94.2% 0.011 256);
+  --color-paper-3: oklch(90% 0.018 258);
+
+  --color-ink: oklch(19% 0.028 266);
+  --color-ink-2: oklch(34% 0.024 264);
+  --color-muted: oklch(49% 0.020 260);
+
+  --color-rule: oklch(89% 0.012 256);
+  --color-rule-2: oklch(76% 0.018 258);
+
+  --color-accent: oklch(44% 0.21 266);
+  --color-accent-2: oklch(60% 0.17 246);
+  --color-accent-wash: oklch(92% 0.04 260);
+  --color-accent-ink: oklch(98.8% 0.004 250);
+  --color-focus: oklch(44% 0.21 266);
+  --color-accent-deep: oklch(36% 0.21 266);
+  --color-accent-edge: oklch(28% 0.18 266);
+
+  --color-key-face: oklch(94.2% 0.011 256);
+  --color-key-edge: oklch(82% 0.016 258);
+
+  --font-display: var(--font-radio-canada), system-ui, sans-serif;
+  --font-body: var(--font-radio-canada), system-ui, sans-serif;
+  --font-outlier: var(--font-jetbrains), ui-monospace, monospace;
+  --tracking-display: -0.025em;
+  --display-weight: 700;
+
+  --radius-card: 0px;
+  --radius-input: 0px;
+  --shadow-card: none;
+  --shadow-key: none;
+  --shadow-key-accent: none;
+}
+
+.dark[data-hallmark="grid"] {
+  --color-paper: oklch(14% 0.018 266);
+  --color-paper-2: oklch(19% 0.022 266);
+  --color-paper-3: oklch(24.5% 0.026 266);
+  --color-ink: oklch(95% 0.006 250);
+  --color-ink-2: oklch(82% 0.012 254);
+  --color-muted: oklch(68% 0.018 258);
+  --color-rule: oklch(27% 0.022 266);
+  --color-rule-2: oklch(38% 0.028 266);
+  --color-accent: oklch(58% 0.20 264);
+  --color-accent-2: oklch(72% 0.16 244);
+  --color-accent-wash: oklch(25% 0.065 264);
+  --color-accent-ink: oklch(98.8% 0.004 250);
+  --color-focus: oklch(68% 0.18 260);
+  --color-accent-deep: oklch(50% 0.20 264);
+  --color-accent-edge: oklch(38% 0.17 264);
+  --color-key-face: oklch(20% 0.022 266);
+  --color-key-edge: oklch(12% 0.018 266);
+}
+

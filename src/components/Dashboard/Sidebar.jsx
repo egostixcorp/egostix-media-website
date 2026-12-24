@@ -108,7 +108,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
     { id: "files", route: "/dashboard/files", label: "Client Files Sync", icon: FileText },
     { id: "publish-case-study", route: "/dashboard/publish-case-study", label: "Publish Case Study", icon: FileCode },
     { id: "profile", route: "/dashboard/profile", label: "Profile Settings", icon: User },
-    { id: "settings", route: "/dashboard/settings", label: "System ", icon: Settings },
+    { id: "settings", route: "/dashboard/settings", label: "System Settings", icon: Settings },
   ];
 
   const ownerNav = [
@@ -120,7 +120,7 @@ const Sidebar = ({ isOpen = false, onClose }) => {
     { id: "publish-case-study", route: "/dashboard/publish-case-study", label: "Publish Case Study", icon: FileCode },
     { id: "client-settings", route: "/dashboard/client-settings", label: "Client Profile Manager", icon: Users },
     { id: "profile", route: "/dashboard/profile", label: "Profile Settings", icon: User },
-    { id: "settings", route: "/dashboard/settings", label: "System ", icon: Settings },
+    { id: "settings", route: "/dashboard/settings", label: "System Settings", icon: Settings },
   ];
 
   const activeNav =
@@ -139,23 +139,23 @@ const Sidebar = ({ isOpen = false, onClose }) => {
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden transition-opacity duration-200"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-200"
           aria-hidden="true"
         />
       )}
 
       {/* Main Sidebar Drawer Container */}
       <aside
-        className={`w-64 border-r border-neutral-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col h-screen fixed left-0 top-0 z-50 transition-transform duration-300 ease-in-out ${
+        className={`w-64 border-r border-[var(--color-rule)] bg-[var(--color-paper)] flex flex-col h-screen fixed left-0 top-0 z-50 transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Brand Header with Mobile Close Button */}
-        <div className="h-16 border-b border-neutral-200 dark:border-slate-800 flex items-center px-5 gap-3 justify-between bg-neutral-50/50 dark:bg-slate-900/50">
+        <div className="h-16 border-b border-[var(--color-rule)] flex items-center px-5 gap-3 justify-between bg-[var(--color-paper-2)]/60">
           <Link
             href="/"
             onClick={onClose}
-            className="flex items-center gap-2 overflow-hidden h-12 w-28 brightness-100 dark:brightness-110"
+            className="flex items-center gap-2 overflow-hidden h-12 w-28"
           >
             <Image
               src="/egostix-media-trans.png"
@@ -167,68 +167,73 @@ const Sidebar = ({ isOpen = false, onClose }) => {
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="text-[9px] font-mono font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded uppercase tracking-wider">
+            <span className="text-xs font-mono font-medium bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-accent-2)]/40 px-2 py-0.5 rounded-[var(--radius-input)] tabular">
               v1.2
             </span>
             {/* Close Button on Mobile */}
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-slate-800 lg:hidden transition min-h-[36px] min-w-[36px] flex items-center justify-center"
+              className="p-1.5 rounded-[var(--radius-input)] text-[var(--color-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-paper-2)] lg:hidden transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
               aria-label="Close Sidebar"
             >
-              <span className="font-mono text-sm font-bold">✕</span>
+              <span className="font-sans text-sm font-bold">✕</span>
             </button>
           </div>
         </div>
 
         {/* Context Client Selector (Visible when client tenants exist) */}
         {(role === "owner" || role === "staff") && clients.length > 0 && (
-          <div className="p-4 border-b border-neutral-100 dark:border-slate-800 bg-neutral-50/40 dark:bg-slate-900/40 space-y-1.5">
+          <div className="p-4 border-b border-[var(--color-rule)] bg-[var(--color-paper-2)]/40 space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="block text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">
-                Active Client Context
+              <label
+                htmlFor="sidebar-client-select"
+                className="block text-xs font-medium text-[var(--color-ink-2)]"
+              >
+                Active client
               </label>
               {activeClient?.activeServices && (
-                <span className="text-[9px] font-mono font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/80 px-1.5 py-0.2 rounded">
-                  {activeClient.activeServices.length} Modules
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent-wash)] border border-[var(--color-accent-2)]/40 px-1.5 py-0.5 rounded-[var(--radius-input)] tabular">
+                  {activeClient.activeServices.length} modules
                 </span>
               )}
             </div>
             <div className="relative">
               <select
+                id="sidebar-client-select"
                 value={selectedClientSlug}
                 onChange={(e) => setSelectedClientSlug(e.target.value)}
-                className="w-full appearance-none rounded-lg border border-neutral-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-inter font-semibold text-slate-900 dark:text-slate-100 focus:border-blue-700 dark:focus:border-blue-500 focus:outline-none pr-8 cursor-pointer shadow-xs hover:border-neutral-400 dark:hover:border-slate-600 transition min-h-[40px]"
+                className="hm-input w-full appearance-none px-3 py-2 text-xs font-sans font-semibold pr-8 cursor-pointer transition-colors min-h-[40px]"
               >
                 {clients.map((c) => (
-                  <option key={c.slug} value={c.slug} className="dark:bg-slate-800 dark:text-slate-100">
+                  <option key={c.slug} value={c.slug} className="bg-[var(--color-paper)] text-[var(--color-ink)]">
                     {c.slug === "egostix-internal" ? "Egostix Media (Internal Agency)" : c.name}
                   </option>
                 ))}
               </select>
-              <ChevronDown className="absolute right-2.5 top-3 size-3.5 text-slate-500 dark:text-slate-400 pointer-events-none" />
+              <ChevronDown className="absolute right-2.5 top-3 size-3.5 text-[var(--color-muted)] pointer-events-none" />
             </div>
           </div>
         )}
 
         {/* Client view displaying active profile context */}
         {role === "client" && activeClient && (
-          <div className="p-4 border-b border-neutral-100 dark:border-slate-800 flex items-center gap-3">
-            <div className="size-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/80 overflow-hidden flex items-center justify-center font-mono font-bold text-xs text-blue-700 dark:text-blue-300 shadow-xs shrink-0">
+          <div className="p-4 border-b border-[var(--color-rule)] flex items-center gap-3">
+            <div className="size-9 rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] border border-[var(--color-accent-2)]/40 overflow-hidden flex items-center justify-center font-display font-bold text-xs text-[var(--color-accent)] shrink-0">
               {activeClient.shortName ? activeClient.shortName.slice(0, 2).toUpperCase() : "CL"}
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="text-xs font-bold font-mono text-slate-900 dark:text-slate-100 truncate">
+              <h4 className="text-xs font-semibold font-display text-[var(--color-ink)] truncate">
                 {activeClient.name}
               </h4>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Client Portal ({activeClient.activeServices?.length || 0} Modules)</p>
+              <p className="text-xs text-[var(--color-muted)] font-sans">Client portal ({activeClient.activeServices?.length || 0} modules)</p>
             </div>
           </div>
         )}
 
         {/* Scrollable Navigation Area */}
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-          <p className="px-3 text-[9px] font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+          <p className="px-3 text-xs font-medium text-[var(--color-muted)] mb-2">
             Navigation
           </p>
           {activeNav.map((item) => {
@@ -240,14 +245,14 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                 key={item.id}
                 href={item.route}
                 onClick={() => handleNavClick(item.id)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium font-inter transition-all duration-150 min-h-[44px] ${
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-input)] text-sm font-medium font-sans transition-colors duration-150 min-h-[44px] ${
                   isActive
-                    ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 font-semibold border-l-2 border-blue-700 dark:border-blue-500 pl-2.5"
-                    : "text-slate-700 dark:text-slate-300 hover:bg-neutral-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-[var(--color-accent-wash)] text-[var(--color-accent)] font-semibold border-l-2 border-[var(--color-accent)] pl-2.5"
+                    : "text-[var(--color-ink-2)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]"
                 }`}
               >
                 <Icon
-                  className={`size-4 ${isActive ? "text-blue-700 dark:text-blue-400" : "text-slate-500 dark:text-slate-400"}`}
+                  className={`size-4 ${isActive ? "text-[var(--color-accent)]" : "text-[var(--color-muted)]"}`}
                 />
                 {item.label}
               </Link>
@@ -256,9 +261,9 @@ const Sidebar = ({ isOpen = false, onClose }) => {
 
           {/* Service Control Commands for Staff/Owners */}
           {role !== "client" && (
-            <div className="pt-4 border-t border-neutral-100 dark:border-slate-800 mt-4 space-y-1">
-              <p className="px-3 text-[9px] font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-                Service Control Commands
+            <div className="pt-4 border-t border-[var(--color-rule)] mt-4 space-y-1">
+              <p className="px-3 text-xs font-medium text-[var(--color-muted)] mb-2">
+                Service controls
               </p>
               {[
                 { id: "service-websites", route: "/dashboard/service-websites", label: "AI Business Websites", icon: Shield },
@@ -280,14 +285,14 @@ const Sidebar = ({ isOpen = false, onClose }) => {
                     key={moduleConf.id}
                     href={moduleConf.route}
                     onClick={() => handleNavClick(moduleConf.id)}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium font-inter transition-all duration-150 min-h-[44px] ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-input)] text-sm font-medium font-sans transition-colors duration-150 min-h-[44px] ${
                       isActive
-                        ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 font-semibold border-l-2 border-blue-700 dark:border-blue-500 pl-2.5"
-                        : "text-slate-700 dark:text-slate-300 hover:bg-neutral-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+                        ? "bg-[var(--color-accent-wash)] text-[var(--color-accent)] font-semibold border-l-2 border-[var(--color-accent)] pl-2.5"
+                        : "text-[var(--color-ink-2)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]"
                     }`}
                   >
                     <Icon
-                      className={`size-4 ${isActive ? "text-blue-700 dark:text-blue-400" : "text-slate-500 dark:text-slate-400"}`}
+                      className={`size-4 ${isActive ? "text-[var(--color-accent)]" : "text-[var(--color-muted)]"}`}
                     />
                     {moduleConf.label}
                   </Link>
@@ -298,17 +303,17 @@ const Sidebar = ({ isOpen = false, onClose }) => {
         </nav>
 
         {/* Footer Info: Real Authenticated User Credentials + Settings Icon + Quick Theme Switcher */}
-        <div className="p-4 border-t border-neutral-200 dark:border-slate-800 bg-neutral-50/50 dark:bg-slate-900/50 flex flex-col gap-2">
+        <div className="p-4 border-t border-[var(--color-rule)] bg-[var(--color-paper-2)]/60 flex flex-col gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-full bg-blue-100 dark:bg-blue-950 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center font-mono font-bold text-xs text-blue-700 dark:text-blue-300 uppercase shrink-0">
+            <div className="size-8 rounded-full bg-[var(--color-accent-wash)] border border-[var(--color-accent-2)]/40 flex items-center justify-center font-display font-bold text-xs text-[var(--color-accent)] shrink-0">
               {displayEmail.slice(0, 2).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 truncate leading-tight">
+              <p className="text-xs font-medium text-[var(--color-ink)] truncate leading-tight">
                 {displayEmail}
               </p>
-              <span className="inline-block text-[9px] font-mono font-semibold uppercase text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/80 px-1.5 py-0.2 rounded mt-0.5">
-                {role.toUpperCase()}
+              <span className="inline-block text-xs font-medium text-[var(--color-accent)] bg-[var(--color-accent-wash)] border border-[var(--color-accent-2)]/40 px-1.5 py-0.5 rounded-[var(--radius-input)] mt-1 capitalize">
+                {role}
               </span>
             </div>
           </div>
@@ -318,14 +323,15 @@ const Sidebar = ({ isOpen = false, onClose }) => {
             <Link
               href="/dashboard/profile"
               onClick={onClose}
-              className="p-2 rounded-lg border border-neutral-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:border-blue-200 dark:hover:border-blue-800 text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition min-h-[40px] min-w-[40px] flex items-center justify-center"
+              className="hm-btn-secondary p-2 flex items-center justify-center min-h-[40px] min-w-[40px]"
               title="Profile & Account Settings"
             >
               <Settings className="size-3.5" />
             </Link>
             <button
+              type="button"
               onClick={logout}
-              className="flex-1 py-2 px-3 rounded-lg border border-neutral-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-red-50 dark:hover:bg-red-950/50 hover:border-red-200 dark:hover:border-red-800 hover:text-red-700 dark:hover:text-red-400 text-slate-700 dark:text-slate-300 font-mono text-xs font-semibold flex items-center justify-center gap-1.5 transition min-h-[40px]"
+              className="hm-btn-secondary flex-1 py-2 px-3 font-sans text-xs font-semibold flex items-center justify-center gap-1.5 hover:text-[var(--color-accent)] min-h-[40px]"
             >
               <LogOut className="size-3.5" />
               <span>Sign Out</span>

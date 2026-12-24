@@ -47,8 +47,6 @@ export const services = [
     techStack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Supabase", "OpenAI API", "Resend"],
     timeline: "2–3 Weeks",
     pricing: {
-      usd: "$2,500 – $6,500",
-      inr: "₹75,000 – ₹2,25,000",
       scope: "Includes full UI/UX design, custom frontend, conversational AI intake, CRM sync, and SEO deployment.",
     },
     idealFor: "B2B Startups, Private Clinics, High-Volume Service Businesses & Scaled E-Commerce",
@@ -120,8 +118,6 @@ export const services = [
     techStack: ["Next.js 14", "TypeScript", "Supabase PostgreSQL", "Tailwind CSS", "Node.js", "Python"],
     timeline: "3–4 Weeks",
     pricing: {
-      usd: "$3,500 – $9,500",
-      inr: "₹1,25,000 – ₹3,50,000",
       scope: "Includes custom database architecture, authenticated dashboard UI, role permissions, and API integrations.",
     },
     idealFor: "Logistics Operators, Field Service Fleets, Private Clinics & Growing B2B Agencies",
@@ -131,7 +127,7 @@ export const services = [
       {
         question: "Why should we build a custom internal tool instead of paying for off-the-shelf software?",
         answer:
-          "Commercial enterprise software forces your company to adapt its unique operational workflow to rigid third-party software while charging recurring per-user fees that escalate as you hire. A custom internal tool is owned 100% by you, matches your exact operating sequence, has no per-seat fees, and integrates seamlessly with your private database.",
+          "Commercial enterprise software forces your company to adapt its unique operational workflow to rigid third-party software while charging recurring per-user fees that escalate as you hire. A custom internal tool is owned 100% by you, matches your exact operating sequence, has no per-seat fees, and connects directly with your private database.",
       },
       {
         question: "Is our business data secure and confidential?",
@@ -193,8 +189,6 @@ export const services = [
     techStack: ["Next.js 14", "Stripe Connect / Razorpay", "Supabase Auth", "MDX", "Resend API", "Vercel"],
     timeline: "2–3 Weeks",
     pricing: {
-      usd: "$2,500 – $7,000",
-      inr: "₹85,000 – ₹2,50,000",
       scope: "Includes membership portal, checkout pipeline, access controls, automated delivery, and subscriber engine.",
     },
     idealFor: "Online Educators, Paid Newsletter Authors, Executive Coaches & Modern Media Brands",
@@ -214,7 +208,7 @@ export const services = [
       {
         question: "Can we migrate our existing subscriber or member database?",
         answer:
-          "Yes. We manage automated data migrations from platforms like Substack, Gumroad, Kajabi, or Teachable, preserving your existing customer records seamlessly.",
+          "Yes. We manage automated data migrations from platforms like Substack, Gumroad, Kajabi, or Teachable, preserving your existing customer records cleanly.",
       },
     ],
   },
@@ -266,8 +260,6 @@ export const services = [
     techStack: ["WhatsApp Cloud API", "OpenAI / Claude API", "Make.com / n8n", "Supabase", "Airtable", "Webhooks"],
     timeline: "1–2 Weeks",
     pricing: {
-      usd: "$1,800 – $5,500",
-      inr: "₹50,000 – ₹1,85,000",
       scope: "Includes API verification, prompt engineering, multi-step automation logic, CRM sync, and error fallbacks.",
     },
     idealFor: "Inbound Sales Teams, Dental & Medical Clinics, Real Estate Brokerages & E-Commerce Brands",

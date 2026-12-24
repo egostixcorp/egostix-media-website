@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import JsonLd from "@/components/global/JsonLd";
+import CobaltDotBackdrop from "@/components/ui/CobaltDotBackdrop";
 
 export const metadata = {
   title: "Our Approach — Discover, Prototype, Integrate, Scale | Egostix Media",
@@ -23,9 +24,9 @@ const steps = [
   {
     step: "01",
     title: "Discover",
-    timeframe: "Days 1 – 3",
+    timeframe: "Days 1–3",
     deliverable: "System Architecture Scope & User Journey Map",
-    body: "We audit your actual operational bottlenecks, manual workloads, and data pipelines. Rather than writing a 40-page theoretical document, we isolate the highest-impact problem and define strict measurable targets before writing code.",
+    body: "We audit your operational bottlenecks, manual workloads, and data pipelines. Rather than writing a 40-page theoretical document, we isolate the highest-impact problem and define clear targets before writing code.",
     checklist: [
       "Process friction and manual workload audit",
       "Data schema and API integration inventory",
@@ -35,9 +36,9 @@ const steps = [
   {
     step: "02",
     title: "Prototype",
-    timeframe: "Days 4 – 10",
+    timeframe: "Days 4–10",
     deliverable: "Clickable Interactive System Demo",
-    body: "Our engineers build a functional proof-of-concept system within 7–10 days. Assumptions are validated against real screen flows and actual business data so you can test the UI before full deployment.",
+    body: "Our engineers build a functional proof-of-concept system within 7 to 10 days. Assumptions are validated against real screen flows and business data so you can inspect the interface before full deployment.",
     checklist: [
       "Next.js responsive interactive application",
       "Conversational AI prompts and database schema setup",
@@ -47,13 +48,13 @@ const steps = [
   {
     step: "03",
     title: "Integrate",
-    timeframe: "Days 11 – 18",
+    timeframe: "Days 11–18",
     deliverable: "Live Staging Deployment & Webhook Sync",
-    body: "We wire the software directly into your live business environment. Webhooks connect to CRMs (HubSpot, Supabase), messaging platforms (WhatsApp Cloud API), and payment gateways (Stripe, Razorpay) with enterprise security.",
+    body: "We wire the software into your live business environment. Webhooks connect to CRMs (HubSpot, Supabase), messaging platforms (WhatsApp Cloud API), and payment gateways (Stripe, Razorpay).",
     checklist: [
       "Row-Level Security (RLS) data isolation",
       "Bidirectional calendar, email, and CRM synchronization",
-      "Staging environment validation and edge latency testing",
+      "Staging environment validation and latency checks",
     ],
   },
   {
@@ -61,11 +62,11 @@ const steps = [
     title: "Scale",
     timeframe: "Days 19+",
     deliverable: "Production Handover & 30-Day Telemetry Warranty",
-    body: "We roll out to production with zero downtime. Automated telemetry tracks error rates, conversion drop-offs, and server latency so the system improves continuously with live usage feedback.",
+    body: "We roll out to production cleanly. Automated error monitoring tracks conversion drop-offs and server latency so the system improves with live usage feedback.",
     checklist: [
       "Custom domain, SSL, and edge CDN DNS cutover",
       "Full GitHub repository and database ownership handover",
-      "30-day post-launch monitoring and bug-fix warranty",
+      "30-day post-launch monitoring and stability warranty",
     ],
   },
 ];
@@ -73,15 +74,15 @@ const steps = [
 const guarantees = [
   {
     title: "Fixed Scope & Pricing Guarantee",
-    body: "No surprise invoices or ballooning hourly fees. We quote fixed sprint investments based on clear deliverables.",
+    body: "No surprise invoices or ballooning hourly fees. We quote fixed sprint investments based on written deliverables.",
   },
   {
     title: "100% Code & Data Ownership",
-    body: "You own all code repositories, database instances, and API credentials. Zero proprietary lock-in.",
+    body: "You own all code repositories, database instances, and API credentials without proprietary lock-in.",
   },
   {
     title: "Rapid 7-Day First Checkpoint",
-    body: "You see and test real running software within the first 7–10 business days, eliminating speculative risk.",
+    body: "You inspect and test running software within the first 7 to 10 business days, eliminating speculative risk.",
   },
 ];
 
@@ -101,66 +102,60 @@ const approachSchema = {
 
 const ApproachPage = () => {
   return (
-    <main className="w-full px-6 py-24 bg-white text-slate-900">
+    <main className="w-full py-24 bg-[var(--color-paper)] text-[var(--color-ink)]">
       <JsonLd data={approachSchema} />
-      <div className="mx-auto max-w-6xl space-y-20">
-        {/* Header Section */}
-        <section className="space-y-6 pt-10">
-          <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-bold">
-            Execution Framework
-          </p>
-          <h1 className="max-w-4xl text-3xl font-mono tracking-tight tablet:text-4xl laptop:text-6xl text-slate-900 leading-tight">
+      <div className="cobalt-container space-y-20">
+        {/* Header */}
+        <section className="space-y-5 border-b border-[var(--color-rule)] pb-10 pt-6">
+          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,1.6rem+2.5vw,4rem)] font-semibold leading-[1.04] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
             Engineering outcomes, not output.
           </h1>
-          <p className="max-w-3xl text-sm font-inter leading-relaxed text-slate-700 tablet:text-base">
-            We do not sell billable hours, endless decks, or disconnected deliverables. We execute through a disciplined, repeatable operating model that converts business bottlenecks into high-performing production systems with measurable results.
+          <p className="max-w-3xl text-base leading-relaxed text-[var(--color-ink-2)]">
+            We do not sell billable hours or disconnected decks. We execute
+            through a four-stage model that turns operational bottlenecks into
+            reliable production software.
           </p>
         </section>
 
         {/* 4-Step Operating Model */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-bold">
-              The 4-Stage Operating Model
-            </p>
-            <h2 className="text-2xl tablet:text-3xl font-mono font-bold text-slate-900">
-              Discover &rarr; Prototype &rarr; Integrate &rarr; Scale
-            </h2>
-          </div>
+        <section className="space-y-8">
+          <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            Four-stage operating model
+          </h2>
 
-          <div className="grid gap-6 md:grid-cols-2 pt-2">
+          <ol className="grid gap-6 md:grid-cols-2">
             {steps.map((step) => (
-              <article
+              <li
                 key={step.title}
-                className="rounded-lg border border-neutral-300 bg-white p-6 tablet:p-8 space-y-4 hover:border-blue-600 transition flex flex-col justify-between"
+                className="cut flex flex-col justify-between p-6 sm:p-8 space-y-5 transition-colors duration-150 hover:border-[var(--color-accent)]"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-9 items-center justify-center rounded bg-blue-50 font-mono text-sm font-bold text-blue-700">
+                  <div className="flex items-baseline justify-between border-b border-[var(--color-rule)] pb-3">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-sm font-medium text-[var(--color-accent)] tabular">
                         {step.step}
-                      </div>
-                      <h3 className="font-mono text-xl font-bold text-slate-900">
+                      </span>
+                      <h3 className="font-display text-xl font-semibold text-[var(--color-ink)]">
                         {step.title}
                       </h3>
                     </div>
-                    <span className="font-mono text-xs text-blue-600 font-semibold bg-blue-50/80 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs text-[var(--color-muted)] tabular">
                       {step.timeframe}
                     </span>
                   </div>
 
-                  <p className="text-xs tablet:text-sm font-inter leading-relaxed text-slate-600">
+                  <p className="text-sm leading-relaxed text-[var(--color-ink-2)] sm:text-base">
                     {step.body}
                   </p>
 
-                  <div className="space-y-2 pt-2 border-t border-neutral-100">
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      Phase Checkpoints
-                    </p>
-                    <ul className="space-y-1.5 text-xs font-inter text-slate-700">
+                  <div className="space-y-2 border-t border-[var(--color-rule)] pt-4">
+                    <h4 className="font-display text-xs font-semibold text-[var(--color-muted)]">
+                      Phase checkpoints
+                    </h4>
+                    <ul className="space-y-2 text-sm text-[var(--color-ink-2)]">
                       {step.checklist.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <CheckCircle2 className="size-3.5 text-blue-600 mt-0.5 shrink-0" />
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--color-accent)]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -168,39 +163,30 @@ const ApproachPage = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-neutral-100 font-mono text-[11px] text-slate-500">
-                  <span className="font-bold text-slate-700">Milestone Deliverable:</span>{" "}
+                <div className="border-t border-[var(--color-rule)] pt-4 text-xs text-[var(--color-muted)]">
+                  <span className="font-semibold text-[var(--color-ink)]">
+                    Milestone deliverable:
+                  </span>{" "}
                   {step.deliverable}
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        {/* Guarantees & Risk Mitigation */}
-        <section className="space-y-6 border-t border-neutral-200 pt-12">
-          <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-normal text-blue-600 font-bold">
-              Risk Elimination
-            </p>
-            <h2 className="text-2xl font-mono font-bold text-slate-900">
-              Our Commitments to Every Client
-            </h2>
-          </div>
+        {/* Guarantees */}
+        <section className="space-y-8 border-t border-[var(--color-rule)] pt-14">
+          <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
+            Commitments on every project
+          </h2>
 
           <div className="grid gap-6 md:grid-cols-3">
             {guarantees.map((g, idx) => (
-              <div
-                key={idx}
-                className="rounded-lg border border-neutral-200 bg-neutral-50/70 p-6 space-y-3"
-              >
-                <div className="flex size-8 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-                  <ShieldCheck className="size-4" />
-                </div>
-                <h3 className="font-mono text-base font-bold text-slate-900">
+              <div key={idx} className="cut-well p-6 space-y-2.5">
+                <h3 className="font-display text-lg font-semibold text-[var(--color-ink)]">
                   {g.title}
                 </h3>
-                <p className="text-xs font-inter leading-relaxed text-slate-600">
+                <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
                   {g.body}
                 </p>
               </div>
@@ -209,22 +195,22 @@ const ApproachPage = () => {
         </section>
 
         {/* Bottom CTA */}
-        <section className="border-t border-neutral-200 pt-12">
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+        <section className="cut-well relative overflow-hidden p-6 sm:p-8">
+          <CobaltDotBackdrop shape="spiral" opacity={0.28} />
+          <div className="relative z-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div className="space-y-2">
-              <h2 className="text-2xl font-mono font-bold text-slate-900">
+              <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)]">
                 Ready to review your system requirements?
               </h2>
-              <p className="text-sm font-inter text-slate-600 leading-relaxed max-w-2xl">
-                Share your operational workflow or project brief. We return with a system architecture review and prototype plan in 24–48 hours.
+              <p className="max-w-2xl text-base leading-relaxed text-[var(--color-ink-2)]">
+                Share your operational workflow or project brief. We return with
+                an architecture plan and prototype timeline within 24–48 hours.
               </p>
             </div>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded bg-blue-700 px-6 py-3.5 font-mono text-xs font-bold text-white transition hover:bg-blue-800 shadow-xs"
-            >
-              Start Discovery &rarr;
+            <Link href="/contact" className="key key--primary shrink-0">
+              <span>Start discovery</span>
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </section>

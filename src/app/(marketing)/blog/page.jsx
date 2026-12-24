@@ -37,7 +37,7 @@ const blogSchema = {
 export default async function Blog() {
   const dir = path.join(process.cwd(), "contents");
   const files = (await fs.readdir(dir)).filter((filename) =>
-    filename.endsWith(".mdx"),
+    filename.endsWith(".mdx")
   );
 
   const posts = await Promise.all(
@@ -54,7 +54,7 @@ export default async function Blog() {
         slug: frontmatter.slug || filename.replace(".mdx", ""),
         ...frontmatter,
       };
-    }),
+    })
   );
 
   posts.sort((a, b) => {
@@ -64,20 +64,16 @@ export default async function Blog() {
   });
 
   return (
-    <main className="w-full px-6 py-24">
+    <main className="w-full py-24 bg-[var(--color-paper)] text-[var(--color-ink)]">
       <JsonLd data={blogSchema} />
-      <div className="mx-auto max-w-5xl space-y-16 pt-10">
-        <section className="space-y-5">
-          <p className="font-mono text-xs uppercase tracking-normal text-blue-600">
-            Blog
-          </p>
-          <h1 className="max-w-4xl font-mono text-3xl tracking-tight text-neutral-950 tablet:text-4xl laptop:text-6xl">
-            Writing on the systems businesses need in the AI service era.
+      <div className="cobalt-container space-y-12">
+        <section className="space-y-5 pt-6">
+          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,1.6rem+2.5vw,4rem)] font-semibold leading-[1.04] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
+            Writing on business systems and modern software delivery.
           </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-neutral-700 tablet:text-base">
+          <p className="max-w-3xl text-base leading-relaxed text-[var(--color-ink-2)]">
             Practical notes from Egostix Media on websites, internal tools,
-            automation, creator infrastructure, and the operating models that
-            make AI useful in real businesses.
+            workflow automation, creator infrastructure, and operating models.
           </p>
         </section>
 

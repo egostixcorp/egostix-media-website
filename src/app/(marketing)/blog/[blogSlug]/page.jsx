@@ -115,25 +115,26 @@ const BlogPost = async ({ params }) => {
   };
 
   return (
-    <main className="w-full px-6 py-24">
+    <main className="w-full py-24 bg-[var(--color-paper)] text-[var(--color-ink)]">
       <JsonLd data={articleSchema} />
-      <article className="mx-auto max-w-3xl pt-10">
+      <article className="mx-auto max-w-3xl px-6 pt-8">
         <Link
           href="/blog"
           aria-label="Back to blog"
-          className="mb-10 inline-flex size-10 items-center justify-center rounded border border-neutral-300 text-neutral-900 transition hover:border-blue-600 hover:text-blue-700"
+          className="key key--sm mb-10"
         >
-          <ArrowUpLeft size={18} />
+          <ArrowUpLeft size={16} />
+          <span>Back to blog</span>
         </Link>
 
-        <header className="space-y-5 border-b border-neutral-200 pb-10">
-          <p className="font-mono text-xs uppercase tracking-normal text-blue-600">
+        <header className="space-y-5 border-b border-[var(--color-rule)] pb-10">
+          <time className="block font-mono text-xs text-[var(--color-muted)] tabular">
             {frontmatter.date}
-          </p>
-          <h1 className="font-mono text-3xl tracking-tight text-neutral-950 tablet:text-5xl">
+          </time>
+          <h1 className="font-display text-[clamp(2rem,1.5rem+2vw,3.25rem)] font-semibold leading-[1.06] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
             {frontmatter.title}
           </h1>
-          <p className="text-base leading-relaxed text-neutral-700">
+          <p className="text-lg leading-relaxed text-[var(--color-ink-2)]">
             {frontmatter.description}
           </p>
         </header>
@@ -147,7 +148,7 @@ const BlogPost = async ({ params }) => {
           />
         ) : null}
 
-        <div className="mt-10 space-y-6 text-sm leading-7 text-neutral-800 [&_h2]:mt-12 [&_h2]:font-mono [&_h2]:text-2xl [&_h2]:text-neutral-950 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-neutral-950">
+        <div className="mt-10 space-y-6 text-base leading-7 text-[var(--color-ink-2)] [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-[var(--color-ink)] [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-[var(--color-ink)]">
           {content}
         </div>
       </article>

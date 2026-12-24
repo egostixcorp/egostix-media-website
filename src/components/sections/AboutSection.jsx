@@ -1,62 +1,81 @@
 import React from "react";
+import Link from "next/link";
 
 const principles = [
   {
     title: "Systems, Not Campaigns",
-    body: "We build frameworks that scale, learn, and evolve with use.",
-    cursor: "engineering",
+    body: "Static brochures and one-off campaigns decay after launch. We build integrated Next.js applications, Supabase schemas, and automated routing that scale with daily business use.",
   },
   {
     title: "Outcomes Over Output",
-    body: "Deliverables are meaningless unless something changes in reality.",
-    cursor: "creativity",
+    body: "Lines of code and design artifacts only matter when inquiries convert, manual admin hours drop, and response times improve across your operations.",
   },
   {
-    title: "Intelligence at the Core",
-    body: "Data, automation, and feedback loops are designed in from day one.",
-    cursor: "intelligence",
+    title: "Full Ownership From Day One",
+    body: "You keep 100% ownership of your codebase, PostgreSQL database, and third-party API credentials without recurring per-seat SaaS lock-in.",
   },
 ];
 
 const AboutSection = () => {
   return (
-    <section className="w-full  px-6 py-24">
-      <div className="mx-auto grid  gap-12 md:grid-cols-2 md:items-start">
-        <div className="space-y-6">
-          <p className="text-xs font-mono uppercase tracking-normal text-blue-600">
-            About
-          </p>
-          <h2 className="text-2xl font-mono tracking-tight tablet:text-3xl laptop:text-4xl">
-            Egostix Media builds systems that survive real use.
-          </h2>
-
-          <p className="text-sm font-inter leading-relaxed text-neutral-600 tablet:text-base">
-            We design and build intelligence-backed systems that turn ideas into
-            repeatable, measurable outcomes across media, software, and
-            operations.
-          </p>
-
-          <p className="text-sm font-inter leading-relaxed text-neutral-600 tablet:text-base">
-            Where traditional media stops at content and software stops at
-            features, we focus on adoption, performance, and measurable impact.
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          {principles.map((principle) => (
-            <article
-              key={principle.title}
-              className="rounded border border-neutral-300 bg-white p-5"
-              data-cursor={principle.cursor}
+    <section
+      aria-labelledby="about-heading"
+      className="w-full py-20 lg:py-28 bg-[var(--color-paper)]"
+    >
+      <div className="cobalt-container">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-6 lg:col-span-5">
+            <h2
+              id="about-heading"
+              className="font-display text-[clamp(2rem,1.45rem+1.7vw,3rem)] font-semibold leading-[1.08] tracking-[var(--tracking-display)] text-[var(--color-ink)]"
             >
-              <h3 className="font-mono text-sm font-semibold text-blue-600">
-                {principle.title}
-              </h3>
-              <p className="mt-2 text-sm font-inter leading-relaxed text-neutral-600">
-                {principle.body}
-              </p>
-            </article>
-          ))}
+              Egostix Media builds software that survives daily operations.
+            </h2>
+
+            <p className="max-w-xl text-base leading-relaxed text-[var(--color-ink-2)]">
+              Operating under Egostix Engineering Pvt. Ltd., we pair modern web
+              engineering with practical AI workflows for clinics, local brands,
+              creators, and growing B2B teams.
+            </p>
+
+            <p className="max-w-xl text-base leading-relaxed text-[var(--color-ink-2)]">
+              Instead of stretching simple builds into multi-month retainers, we
+              scope fixed deliverables and ship working software in weekly
+              checkpoints.
+            </p>
+
+            <div className="pt-1">
+              <Link
+                href="/about"
+                className="font-display text-sm font-medium text-[var(--color-ink)] cobalt-link"
+              >
+                Read company foundations
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
+              {principles.map((principle, index) => (
+                <article
+                  key={principle.title}
+                  className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6"
+                >
+                  <div className="sm:col-span-5 flex items-baseline gap-3">
+                    <span className="font-mono text-xs text-[var(--color-muted)] tabular">
+                      0{index + 1}
+                    </span>
+                    <h3 className="font-display text-lg font-medium text-[var(--color-ink)]">
+                      {principle.title}
+                    </h3>
+                  </div>
+                  <p className="sm:col-span-7 text-base leading-relaxed text-[var(--color-ink-2)]">
+                    {principle.body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

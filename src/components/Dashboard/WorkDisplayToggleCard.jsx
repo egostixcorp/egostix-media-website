@@ -55,18 +55,18 @@ export default function WorkDisplayToggleCard({ onConfigChange }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-xl border border-neutral-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-100 dark:border-slate-800 pb-3">
+    <div className="hm-card p-5 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--color-rule)] pb-3">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <span className="text-xs font-display font-bold uppercase tracking-wider text-[var(--color-ink)]">
               Global Agency Work Display
             </span>
             <span
-              className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+              className={`px-2 py-0.5 rounded-[var(--radius-input)] text-[10px] font-mono font-bold border ${
                 config.showWorkKpis || config.showWorkTechTags
-                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-neutral-200 dark:border-slate-700"
+                  ? "bg-[var(--color-accent-wash)] text-[var(--color-accent)] border-[var(--color-accent-2)]/50"
+                  : "bg-[var(--color-paper-2)] text-[var(--color-muted)] border-[var(--color-rule)]"
               }`}
             >
               {config.showWorkKpis || config.showWorkTechTags
@@ -74,13 +74,13 @@ export default function WorkDisplayToggleCard({ onConfigChange }) {
                 : "Public Cards OFF"}
             </span>
           </div>
-          <p className="text-[11px] font-inter text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-sans text-[var(--color-ink-2)]">
             Controls visibility of KPI metrics (on Work cards and Key Metrics &amp; Impact on case study pages) and technical stack badges on public Work cards across mobile and desktop. Data is preserved in JSON/DB.
           </p>
         </div>
 
         {isLoading && (
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-muted)]">
             <RefreshCw className="size-3.5 animate-spin" />
             <span>Syncing...</span>
           </div>
@@ -88,23 +88,23 @@ export default function WorkDisplayToggleCard({ onConfigChange }) {
       </div>
 
       {errorMsg && (
-        <div className="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-xs font-mono text-red-700 dark:text-red-300">
+        <div className="p-2.5 rounded-[var(--radius-input)] bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-xs font-mono text-red-700 dark:text-red-300">
           {errorMsg}
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Toggle 1: Public Work KPIs */}
-        <div className="flex items-center justify-between gap-4 p-3.5 rounded-lg border border-neutral-200 dark:border-slate-800 bg-neutral-50/70 dark:bg-slate-800/50">
+        <div className="hm-well flex items-center justify-between gap-4 p-3.5">
           <div className="flex items-start gap-3">
-            <span className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50 shrink-0">
+            <span className="p-2 rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-accent-2)]/40 shrink-0">
               <BarChart3 className="size-4" />
             </span>
             <div className="space-y-0.5">
-              <div className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">
+              <div className="text-xs font-display font-bold text-[var(--color-ink)]">
                 Public Work KPIs
               </div>
-              <p className="text-[11px] font-inter text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-sans text-[var(--color-ink-2)]">
                 {config.showWorkKpis
                   ? "ON — Metric banners shown on public work cards."
                   : "OFF — Metric banners hidden on public work cards."}
@@ -120,36 +120,36 @@ export default function WorkDisplayToggleCard({ onConfigChange }) {
             onClick={() => handleToggle("showWorkKpis")}
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus:outline-none disabled:opacity-50 ${
               config.showWorkKpis
-                ? "bg-blue-600"
-                : "bg-slate-300 dark:bg-slate-700"
+                ? "bg-[var(--color-accent)]"
+                : "bg-[var(--color-rule-2)]"
             }`}
             title={config.showWorkKpis ? "Turn OFF public Work KPIs" : "Turn ON public Work KPIs"}
           >
             <span
-              className={`pointer-events-none inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-sm transition duration-200 ${
+              className={`pointer-events-none inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-[var(--color-paper)] shadow-sm transition duration-200 ${
                 config.showWorkKpis ? "translate-x-5" : "translate-x-0"
               }`}
             >
               {config.showWorkKpis ? (
-                <Eye className="size-3 text-blue-600" />
+                <Eye className="size-3 text-[var(--color-accent)]" />
               ) : (
-                <EyeOff className="size-3 text-slate-400" />
+                <EyeOff className="size-3 text-[var(--color-muted)]" />
               )}
             </span>
           </button>
         </div>
 
         {/* Toggle 2: Technical Stack Badges */}
-        <div className="flex items-center justify-between gap-4 p-3.5 rounded-lg border border-neutral-200 dark:border-slate-800 bg-neutral-50/70 dark:bg-slate-800/50">
+        <div className="hm-well flex items-center justify-between gap-4 p-3.5">
           <div className="flex items-start gap-3">
-            <span className="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-900/50 shrink-0">
+            <span className="p-2 rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-accent-2)]/40 shrink-0">
               <Code2 className="size-4" />
             </span>
             <div className="space-y-0.5">
-              <div className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">
+              <div className="text-xs font-display font-bold text-[var(--color-ink)]">
                 Technical Stack Badges
               </div>
-              <p className="text-[11px] font-inter text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-sans text-[var(--color-ink-2)]">
                 {config.showWorkTechTags
                   ? "ON — Tech tags shown on public work cards."
                   : "OFF — Tech tags hidden on public work cards."}
@@ -165,8 +165,8 @@ export default function WorkDisplayToggleCard({ onConfigChange }) {
             onClick={() => handleToggle("showWorkTechTags")}
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus:outline-none disabled:opacity-50 ${
               config.showWorkTechTags
-                ? "bg-blue-600"
-                : "bg-slate-300 dark:bg-slate-700"
+                ? "bg-[var(--color-accent)]"
+                : "bg-[var(--color-rule-2)]"
             }`}
             title={
               config.showWorkTechTags
@@ -175,14 +175,14 @@ export default function WorkDisplayToggleCard({ onConfigChange }) {
             }
           >
             <span
-              className={`pointer-events-none inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-sm transition duration-200 ${
+              className={`pointer-events-none inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-[var(--color-paper)] shadow-sm transition duration-200 ${
                 config.showWorkTechTags ? "translate-x-5" : "translate-x-0"
               }`}
             >
               {config.showWorkTechTags ? (
-                <Eye className="size-3 text-blue-600" />
+                <Eye className="size-3 text-[var(--color-accent)]" />
               ) : (
-                <EyeOff className="size-3 text-slate-400" />
+                <EyeOff className="size-3 text-[var(--color-muted)]" />
               )}
             </span>
           </button>

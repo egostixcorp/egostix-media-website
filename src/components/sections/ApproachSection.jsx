@@ -1,25 +1,30 @@
 import React from "react";
+import Link from "next/link";
 
 const steps = [
   {
-    id: 1,
+    id: "01",
     title: "Discover",
-    line: "Define the problem, stakeholders, constraints, and measurable outcomes.",
+    window: "Days 1–3",
+    line: "Audit operational bottlenecks, manual spreadsheets, and API constraints before writing application code.",
   },
   {
-    id: 2,
+    id: "02",
     title: "Prototype",
-    line: "Ship focused demos and workflows that validate assumptions quickly.",
+    window: "Days 4–10",
+    line: "Ship a clickable Next.js interface and initial database schema so you validate real flows early.",
   },
   {
-    id: 3,
+    id: "03",
     title: "Integrate",
-    line: "Connect systems into real environments with reliable operations.",
+    window: "Days 11–18",
+    line: "Connect live payments, WhatsApp Cloud API triggers, email workflows, and CRM webhooks with RLS isolation.",
   },
   {
-    id: 4,
+    id: "04",
     title: "Scale",
-    line: "Automate, optimize, and improve the system with live feedback.",
+    window: "Days 19+",
+    line: "Cut over custom domains, hand over repository ownership, and monitor production health for 30 days.",
   },
 ];
 
@@ -27,47 +32,57 @@ const ApproachSection = () => {
   return (
     <section
       aria-labelledby="approach-heading"
-      className="w-full border-t border-neutral-200 px-6 py-24"
+      className="w-full border-y border-[var(--color-rule)] bg-[var(--color-paper-2)] py-20 lg:py-28"
     >
-      <div className="mx-auto ">
-        <div className=" redd">
-          <p className="text-xs font-mono uppercase tracking-normal text-blue-600">
-            Approach
-          </p>
-          <h2
-            id="approach-heading"
-            className="mt-4 text-2xl font-mono  tablet:text-3xl laptop:text-4xl"
-          >
-            Discover → Prototype → Integrate → Scale
-          </h2>
-          <p className="mt-4 text-sm max-w-3xl font-inter leading-relaxed text-neutral-600 tablet:text-base">
-            A repeatable system to turn complex problems into measurable
-            outcomes without burying execution under process.
-          </p>
+      <div className="cobalt-container space-y-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2
+              id="approach-heading"
+              className="font-display text-[clamp(2rem,1.45rem+1.7vw,3rem)] font-semibold leading-[1.08] tracking-[var(--tracking-display)] text-[var(--color-ink)]"
+            >
+              Four fixed stages from audit to production handover.
+            </h2>
+          </div>
+          <div className="lg:col-span-5 flex flex-col items-start gap-3 lg:items-end lg:text-right">
+            <p className="max-w-md text-base leading-relaxed text-[var(--color-ink-2)]">
+              Predictable weekly milestones without vague hourly billing or
+              runaway scope.
+            </p>
+            <Link
+              href="/approach"
+              className="font-display text-sm font-medium text-[var(--color-ink)] cobalt-link"
+            >
+              Inspect full delivery schedule
+            </Link>
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
-            <article
+            <li
               key={step.id}
-              className="flex min-h-64 flex-col rounded border border-neutral-300 bg-white p-6"
-              aria-labelledby={`step-${step.id}-title`}
+              className="cut flex flex-col justify-between p-6 space-y-6"
             >
-              <div className="flex size-12 items-center justify-center rounded bg-blue-50 font-mono text-lg font-semibold text-blue-600">
-                {step.id}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+                  <span className="font-mono text-sm font-medium text-[var(--color-accent)] tabular">
+                    Stage {step.id}
+                  </span>
+                  <span className="font-mono text-xs text-[var(--color-muted)] tabular">
+                    {step.window}
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-medium text-[var(--color-ink)]">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[var(--color-ink-2)]">
+                  {step.line}
+                </p>
               </div>
-              <h3
-                id={`step-${step.id}-title`}
-                className="mt-6 text-lg font-semibold font-mono text-neutral-900"
-              >
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm font-inter leading-relaxed text-neutral-600">
-                {step.line}
-              </p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -4,6 +4,8 @@ import WorkSection from "@/components/sections/WorkSection";
 import { getProjects } from "@/data/work";
 import { getSiteConfig } from "@/data/siteConfig";
 import JsonLd from "@/components/global/JsonLd";
+import CobaltDotBackdrop from "@/components/ui/CobaltDotBackdrop";
+import { ArrowRight } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -42,34 +44,31 @@ const WorkPage = () => {
   const siteConfig = getSiteConfig();
 
   return (
-    <main className="w-full px-6 py-24">
+    <main className="w-full py-24 bg-[var(--color-paper)]">
       <JsonLd data={workCollectionSchema} />
-      <div className="mx-auto max-w-6xl space-y-16">
-        {/* Render the Interactive Client Component */}
+      <div className="cobalt-container space-y-16">
         <WorkSection
           projects={publicProjects}
           showWorkKpis={siteConfig.showWorkKpis}
           showWorkTechTags={siteConfig.showWorkTechTags}
         />
 
-        {/* Bottom Call to Action (Shared Server-side Component) */}
-        <section className="border-t border-neutral-200 pt-12">
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-            <div className="space-y-3">
-              <h2 className="text-2xl font-mono tracking-tight tablet:text-3xl">
+        <section className="cut-well relative overflow-hidden p-6 sm:p-8">
+          <CobaltDotBackdrop shape="diamond" opacity={0.28} />
+          <div className="relative z-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+            <div className="space-y-2">
+              <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-3xl">
                 Ready to build your system?
               </h2>
-              <p className="max-w-3xl text-sm font-inter text-neutral-600 leading-relaxed">
-                Let&apos;s discuss how we can automate your operations, launch your custom creator platform, 
-                or build internal intelligence tooling. We deliver functional prototypes in weeks.
+              <p className="max-w-3xl text-base leading-relaxed text-[var(--color-ink-2)]">
+                Share the operational workflow or storefront bottleneck you want
+                to fix. We deliver functional prototypes within weeks.
               </p>
             </div>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded bg-blue-600 px-6 py-3 text-sm font-mono text-white transition hover:bg-blue-700"
-            >
-              Start a project
+            <Link href="/contact" className="key key--primary shrink-0">
+              <span>Start a project</span>
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </section>

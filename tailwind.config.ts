@@ -10,20 +10,17 @@ const config: Config = {
   theme: {
     extend: {
       screens: {
+        xs: "420px",
         tablet: "640px",
         laptop: "1024px",
         desktop: "1280px",
       },
       fontFamily: {
-        inter: "var(--font-inter)",
-        mono: "var(--font-mono)",
-        serif: "var(--font-serif)",
-      },
-
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        inter: ["var(--font-body)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-outlier)", "ui-monospace", "monospace"],
+        serif: ["var(--font-display)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -31,6 +28,18 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        paper: "var(--color-paper)",
+        "paper-2": "var(--color-paper-2)",
+        "paper-3": "var(--color-paper-3)",
+        ink: "var(--color-ink)",
+        "ink-2": "var(--color-ink-2)",
+        rule: "var(--color-rule)",
+        "rule-2": "var(--color-rule-2)",
+        cobalt: "var(--color-accent)",
+        "cobalt-deep": "var(--color-accent-deep)",
+        "cobalt-wash": "var(--color-accent-wash)",
+        graphite: "var(--color-graphite)",
+        "graphite-2": "var(--color-graphite-2)",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -74,20 +83,12 @@ const config: Config = {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {

@@ -1,8 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import HeroSection from "@/components/sections/HeroSection";
-import ApproachSection from "@/components/sections/ApproachSection";
 import AboutSection from "@/components/sections/AboutSection";
+import ApproachSection from "@/components/sections/ApproachSection";
 import ServiceSection from "@/components/sections/ServiceSection";
 import HomeWorkSection from "@/components/sections/HomeWorkSection";
 import FaqSection from "@/components/sections/FaqSection";
@@ -38,7 +38,7 @@ const homeFaqSchema = {
       name: "How is Egostix Media different from a traditional agency?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Traditional agencies rely on billable hours and manual labor, which often compresses iteration speed and inflates production cycles. Egostix Media is AI-native: we utilize rapid AI-assisted engineering and modular software frameworks to ship production-grade websites, internal admin tools, and automation systems in weeks instead of months.",
+        text: "Traditional agencies rely on billable hours and manual labor, which slows iteration and stretches production cycles. Egostix Media is AI-native: we use modular software frameworks and AI-assisted engineering to ship production-grade websites, internal admin tools, and automation systems in weeks instead of months.",
       },
     },
     {
@@ -54,7 +54,7 @@ const homeFaqSchema = {
       name: "What is your development and integration process?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We operate under a strict, outcomes-driven workflow: Discover → Prototype → Integrate → Scale. We define the operational problem and constraints first, ship a functional prototype to test assumptions against real usage, integrate the final system into your CRM and data pipelines, and continuously optimize it using live analytics feedback.",
+        text: "We operate under a strict, outcomes-driven workflow: Discover, Prototype, Integrate, and Scale. We define the operational problem and constraints first, ship a functional prototype to test assumptions against real usage, integrate the final system into your CRM and data pipelines, and continuously optimize it using live analytics feedback.",
       },
     },
     {
@@ -62,7 +62,7 @@ const homeFaqSchema = {
       name: "What technology stack do you use to engineer systems?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We prioritize modern, robust, and repeatable technologies. Our primary web stack is Next.js, React.js, and TypeScript, styled with Tailwind CSS. Database operations and backends leverage Supabase (PostgreSQL), and we integrate models from OpenAI and Claude for intelligence layers.",
+        text: "We prioritize modern, repeatable technologies. Our primary web stack is Next.js, React.js, and TypeScript, styled with Tailwind CSS. Database operations and backends leverage Supabase (PostgreSQL), and we integrate models from OpenAI and Claude for intelligence layers.",
       },
     },
     {
@@ -81,7 +81,7 @@ const Home = async () => {
   const siteConfig = getSiteConfig();
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center px-2 font-inter tablet:px-[10%] laptop:px-[15%]">
+    <main className="flex min-h-screen w-full flex-col pt-16 font-sans">
       <JsonLd data={homeFaqSchema} />
       <HeroSection />
       <AboutSection />

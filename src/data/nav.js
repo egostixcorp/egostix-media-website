@@ -1,6 +1,6 @@
 export const header = [
   { label: "About", route: "/about" },
-  { label: "Service", route: "/service" },
+  { label: "Services", route: "/service" },
   { label: "Work", route: "/work" },
   { label: "Approach", route: "/approach" },
   { label: "Blog", route: "/blog" },

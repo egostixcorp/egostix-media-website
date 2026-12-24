@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { Menu, ArrowRight } from "lucide-react";
+import { Menu } from "lucide-react";
 import { header } from "@/data/nav";
 import { cn } from "@/lib/utils";
 import {
@@ -15,7 +15,6 @@ import {
   SheetTitle,
   SheetClose,
 } from "@/components/ui/sheet";
-
 import { createClient } from "@/utils/supabase/client";
 
 const Header = () => {
@@ -24,7 +23,6 @@ const Header = () => {
     ? "/" + path.split("/").filter(Boolean).slice(0, 2).join("/")
     : "/";
 
-  const isDev = process.env.NODE_ENV === "development";
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -46,217 +44,180 @@ const Header = () => {
   return (
     <header
       id="wrapper"
-      className="fixed top-0 h-16 z-[9999] w-full border-b border-neutral-200 bg-white/90 px-2 backdrop-blur tablet:px-[10%] laptop:px-[15%]"
+      className="fixed top-0 z-[300] h-16 w-full border-b border-[var(--color-rule)] bg-[var(--color-paper)]/95 backdrop-blur-md"
     >
-      <div
-        id="content"
-        className="flex h-full w-full items-center justify-between px-3 tablet:px-5"
-      >
-        {/* Desktop View: Logo on left, Nav in middle, Auth on right */}
-        <div className="hidden md:flex items-center justify-between w-full">
-          <Link
-            href="/"
-            className="flex h-16 w-28 items-center justify-center overflow-hidden tablet:w-32"
-          >
-            <Image
-              src="/egostix-media-trans.png"
-              alt="Egostix Media Logo"
-              width={150}
-              height={50}
-              className="object-contain"
-            />
-          </Link>
+      <div className="cobalt-container flex h-full items-center justify-between gap-6">
+        {/* Brand Wordmark */}
+        <Link
+          href="/"
+          aria-label="Egostix Media Home"
+          className="flex h-11 w-28 shrink-0 items-center overflow-hidden sm:w-32"
+        >
+          <Image
+            src="/egostix-media-trans.png"
+            alt="Egostix Media"
+            width={140}
+            height={44}
+            className="h-auto w-full object-contain"
+            priority
+          />
+        </Link>
 
-          <nav
-            aria-label="Primary desktop navigation"
-            className="flex items-center justify-center gap-4 text-xs font-medium tablet:gap-6 tablet:text-sm font-inter"
-          >
-            {header.map((item, i) => {
-              const isActive = basePath === item.route;
-              return (
-                <Link
-                  key={i}
-                  href={item.route}
-                  className={cn(
-                    "transition-colors hover:text-blue-600 font-mono text-xs",
-                    {
-                      "text-blue-600 font-bold": isActive,
-                      "text-slate-700": !isActive,
-                    }
-                  )}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Primary desktop navigation"
+          className="hidden md:flex items-center gap-6"
+        >
+          {header.map((item) => {
+            const isActive =
+              basePath === item.route ||
+              (item.route === "/service" && basePath.startsWith("/services"));
+            return (
+              <Link
+                key={item.route}
+                href={item.route}
+                className={cn(
+                  "whitespace-nowrap text-sm font-sans transition-colors duration-150",
+                  isActive
+                    ? "font-semibold text-[var(--color-accent)]"
+                    : "font-medium text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
+                )}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-          {/* Desktop Auth Buttons */}
-          {isDev && (
-            <div className="flex items-center gap-3">
-              {isLoggedIn ? (
-                <Link
-                  href="/dashboard"
-                  className="inline-flex items-center justify-center rounded bg-blue-700 px-4 py-2 font-mono text-xs font-semibold text-white transition-all duration-200 hover:bg-blue-800 shadow-sm"
-                >
-                  Dashboard
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="text-xs font-mono font-semibold text-slate-700 hover:text-blue-700 px-2 py-2 transition"
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="inline-flex items-center justify-center rounded bg-blue-700 px-3.5 py-1.5 font-mono text-xs font-semibold text-white transition-all duration-200 hover:bg-blue-800 shadow-sm"
-                  >
-                    Sign Up
-                  </Link>
-                </>
-              )}
-            </div>
+        {/* Desktop Client Portal & Actions */}
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          {isLoggedIn ? (
+            <Link href="/dashboard" className="key key--primary key--sm">
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="whitespace-nowrap px-3 py-2 text-sm font-medium text-[var(--color-ink-2)] hover:text-[var(--color-ink)] transition-colors duration-150"
+              >
+                Client Login
+              </Link>
+              <Link href="/contact" className="key key--primary key--sm">
+                Start a Project
+              </Link>
+            </>
           )}
         </div>
 
-        {/* Mobile View: Logo on Left; Hamburger Menu Trigger on Right */}
-        <div className="flex md:hidden items-center justify-between w-full">
-          {/* Mobile Left: Egostix Media Logo ONLY */}
+        {/* Mobile Actions & Drawer */}
+        <div className="flex md:hidden items-center gap-2">
           <Link
-            href="/"
-            className="flex h-16 w-24 items-center justify-center overflow-hidden"
+            href={isLoggedIn ? "/dashboard" : "/login"}
+            className="key key--sm text-xs px-3 min-h-[38px]"
           >
-            <Image
-              src="/egostix-media-trans.png"
-              alt="Egostix Media Logo"
-              width={120}
-              height={40}
-              className="object-contain"
-            />
+            {isLoggedIn ? "Dashboard" : "Login"}
           </Link>
 
-          {/* Mobile Right: Auth Buttons (Dev only) + Hamburger UI Sheet Trigger */}
-          <div className="flex items-center gap-2">
-            {isDev && (
-              isLoggedIn ? (
-                <Link
-                  href="/dashboard"
-                  className="inline-flex items-center justify-center rounded bg-blue-700 px-3 py-1.5 font-mono text-xs font-semibold text-white shadow-sm hover:bg-blue-800 transition"
-                >
-                  Dashboard
-                </Link>
-              ) : (
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center justify-center rounded bg-blue-700 px-3 py-1.5 font-mono text-xs font-semibold text-white shadow-sm hover:bg-blue-800 transition"
-                >
-                  Sign Up
-                </Link>
-              )
-            )}
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                className="flex size-10 items-center justify-center rounded-[var(--radius-input)] border border-[var(--color-rule-2)] bg-[var(--color-key-face)] text-[var(--color-ink)] hover:border-[var(--color-accent)] transition-colors duration-150"
+                aria-label="Open mobile menu"
+              >
+                <Menu className="size-5" />
+              </button>
+            </SheetTrigger>
 
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <button
-                  type="button"
-                  className="flex size-10 items-center justify-center rounded-md border border-neutral-200 bg-white text-slate-800 hover:bg-neutral-50 transition"
-                  aria-label="Open mobile menu"
-                >
-                  <Menu className="size-5" />
-                </button>
-              </SheetTrigger>
-
-              <SheetContent side="right" className="flex flex-col justify-between w-4/5 sm:max-w-sm bg-white p-6 z-[10000]">
-                {/* Sheet Header - Title ONLY (No description subtitle) */}
-                <SheetHeader className="text-left border-b border-neutral-100 pb-3">
-                  <SheetTitle className="font-mono text-lg font-bold text-slate-900">
+            <SheetContent
+              side="right"
+              className="z-[400] flex w-4/5 flex-col justify-between bg-[var(--color-paper)] p-6 text-[var(--color-ink)] sm:max-w-sm border-l border-[var(--color-rule)]"
+            >
+              <div>
+                <SheetHeader className="border-b border-[var(--color-rule)] pb-4 text-left">
+                  <SheetTitle className="font-display text-lg font-semibold text-[var(--color-ink)]">
                     Egostix Media
                   </SheetTitle>
                 </SheetHeader>
 
-                {/* Navigation List */}
-                <nav aria-label="Mobile navigation" className="flex flex-col space-y-3 py-6">
-                  {header.map((item, i) => {
-                    const isActive = basePath === item.route;
+                <nav
+                  aria-label="Mobile navigation"
+                  className="flex flex-col space-y-1.5 py-6"
+                >
+                  {header.map((item) => {
+                    const isActive =
+                      basePath === item.route ||
+                      (item.route === "/service" &&
+                        basePath.startsWith("/services"));
                     return (
-                      <SheetClose asChild key={i}>
+                      <SheetClose asChild key={item.route}>
                         <Link
                           href={item.route}
                           onClick={() => setOpen(false)}
                           className={cn(
-                            "font-mono text-sm py-2 px-3 rounded-md transition-colors flex items-center justify-between",
-                            {
-                              "bg-blue-50 text-blue-700 font-bold border border-blue-100": isActive,
-                              "text-slate-700 hover:bg-neutral-50": !isActive,
-                            }
+                            "flex items-center justify-between rounded-[var(--radius-input)] px-3 py-2.5 text-sm font-sans transition-colors duration-150 min-h-[44px]",
+                            isActive
+                              ? "bg-[var(--color-accent-wash)] font-semibold text-[var(--color-accent)] border border-[var(--color-rule)]"
+                              : "font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]"
                           )}
+                          aria-current={isActive ? "page" : undefined}
                         >
                           <span>{item.label}</span>
-                          {isActive && <span className="size-1.5 rounded-full bg-blue-600" />}
                         </Link>
                       </SheetClose>
                     );
                   })}
                 </nav>
+              </div>
 
-                {/* Bottom Actions Area: Auth container (Dev only) + Standalone Contact CTA */}
-                <div className="mt-auto border-t border-neutral-200 pt-5 space-y-3">
-                  {isDev && (
-                    isLoggedIn ? (
-                      <SheetClose asChild>
-                        <Link
-                          href="/dashboard"
-                          onClick={() => setOpen(false)}
-                          className="flex w-full items-center justify-center rounded bg-blue-700 py-2.5 font-mono text-xs font-semibold text-white hover:bg-blue-800 transition text-center shadow-xs"
-                        >
-                          Dashboard
-                        </Link>
-                      </SheetClose>
-                    ) : (
-                      <div className="rounded-lg border border-blue-100 bg-blue-50/70 p-3 shadow-xs">
-                        <div className="grid grid-cols-2 gap-2">
-                          <SheetClose asChild>
-                            <Link
-                              href="/login"
-                              onClick={() => setOpen(false)}
-                              className="flex items-center justify-center rounded border border-neutral-300 bg-white py-2 font-mono text-xs font-semibold text-slate-700 hover:bg-neutral-50 transition text-center shadow-2xs"
-                            >
-                              Login
-                            </Link>
-                          </SheetClose>
-
-                          <SheetClose asChild>
-                            <Link
-                              href="/signup"
-                              onClick={() => setOpen(false)}
-                              className="flex items-center justify-center rounded bg-blue-700 py-2 font-mono text-xs font-semibold text-white hover:bg-blue-800 transition text-center shadow-xs"
-                            >
-                              Sign Up
-                            </Link>
-                          </SheetClose>
-                        </div>
-                      </div>
-                    )
-                  )}
-
-                  {/* Standalone Highlighted Main Contact CTA Button */}
+              <div className="space-y-3 border-t border-[var(--color-rule)] pt-5">
+                {isLoggedIn ? (
                   <SheetClose asChild>
                     <Link
-                      href="/contact"
+                      href="/dashboard"
                       onClick={() => setOpen(false)}
-                      className="flex w-full items-center justify-center gap-2 rounded bg-blue-700 px-4 py-3 font-mono text-xs font-bold text-white shadow-md transition-all duration-200 hover:bg-blue-800 active:scale-95 text-center"
+                      className="key key--primary w-full"
                     >
-                      <span>Contact Us & Inquiry</span>
-                      <ArrowRight className="size-4" />
+                      Open Dashboard
                     </Link>
                   </SheetClose>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <SheetClose asChild>
+                      <Link
+                        href="/login"
+                        onClick={() => setOpen(false)}
+                        className="key w-full"
+                      >
+                        Login
+                      </Link>
+                    </SheetClose>
+                    <SheetClose asChild>
+                      <Link
+                        href="/signup"
+                        onClick={() => setOpen(false)}
+                        className="key w-full"
+                      >
+                        Sign Up
+                      </Link>
+                    </SheetClose>
+                  </div>
+                )}
+
+                <SheetClose asChild>
+                  <Link
+                    href="/contact"
+                    onClick={() => setOpen(false)}
+                    className="key key--primary w-full"
+                  >
+                    Start a Project
+                  </Link>
+                </SheetClose>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
@@ -264,4 +225,3 @@ const Header = () => {
 };
 
 export default Header;
-

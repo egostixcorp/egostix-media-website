@@ -10,7 +10,7 @@ import {
   ArrowRight,
   ArrowLeft,
   Loader2,
-  AlertCircle
+  AlertCircle,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -48,126 +48,130 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-neutral-50 flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-md bg-white rounded-xl border border-neutral-200 shadow-md p-8 space-y-6">
-        {/* Logo and Header */}
-        <div className="flex flex-col items-center text-center space-y-2">
-          <div className="h-12 w-32 relative overflow-hidden flex items-center justify-center">
-            <Image
-              src="/egostix-media-trans.png"
-              alt="Egostix Logo"
-              width={140}
-              height={42}
-              className="object-contain"
-            />
+    <div className="min-h-screen w-full bg-[var(--color-paper-2)] px-4 py-10 flex flex-col items-center justify-center">
+      <div className="w-full max-w-md space-y-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-ink-2)] cobalt-link"
+        >
+          <ArrowLeft className="size-4" />
+          <span>Back to Egostix Media</span>
+        </Link>
+
+        <div className="cut p-6 sm:p-8 space-y-6 bg-[var(--color-paper)]">
+          <div className="flex flex-col items-center text-center space-y-2">
+            <div className="h-11 w-32 flex items-center justify-center overflow-hidden">
+              <Image
+                src="/egostix-media-trans.png"
+                alt="Egostix Media"
+                width={140}
+                height={42}
+                className="h-auto w-full object-contain"
+              />
+            </div>
+            <h1 className="font-display text-2xl font-semibold text-[var(--color-ink)] pt-1">
+              Client &amp; Operations Login
+            </h1>
+            <p className="text-sm text-[var(--color-ink-2)]">
+              Access your project deliverables, leads, and shared files.
+            </p>
           </div>
-          <h2 className="text-xl font-mono tracking-tight font-bold text-slate-900 mt-2">
-            Operations Console Login
-          </h2>
-          <p className="text-xs text-slate-500 font-inter max-w-xs leading-normal">
-            Enter your credentials to access your dashboard, qualifying leads, and active pipelines.
+
+          <div className="grid grid-cols-2 rounded-[var(--radius-input)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-1">
+            <Link
+              href="/login"
+              className="rounded py-2 text-center text-sm font-medium bg-[var(--color-paper)] text-[var(--color-ink)] shadow-sm"
+            >
+              Sign in
+            </Link>
+            <Link
+              href="/signup"
+              className="rounded py-2 text-center text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors duration-150"
+            >
+              Register client
+            </Link>
+          </div>
+
+          {error && (
+            <div className="flex items-start gap-2.5 rounded-[var(--radius-input)] border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-600" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="login-email"
+                className="block text-sm font-medium text-[var(--color-ink)]"
+              >
+                Work email address
+              </label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3 top-3.5 size-4 text-[var(--color-muted)]" />
+                <input
+                  id="login-email"
+                  type="email"
+                  required
+                  placeholder="name@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="min-h-[44px] w-full rounded-[var(--radius-input)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] pl-9 pr-3 py-2 text-sm text-[var(--color-ink)]"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="login-password"
+                className="block text-sm font-medium text-[var(--color-ink)]"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3 top-3.5 size-4 text-[var(--color-muted)]" />
+                <input
+                  id="login-password"
+                  type="password"
+                  required
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="min-h-[44px] w-full rounded-[var(--radius-input)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] pl-9 pr-3 py-2 text-sm text-[var(--color-ink)]"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="key key--primary w-full"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                <>
+                  <span>Sign in to console</span>
+                  <ArrowRight className="size-4" />
+                </>
+              )}
+            </button>
+          </form>
+
+          <p className="pt-1 text-center text-sm text-[var(--color-ink-2)]">
+            Need a client account?{" "}
+            <Link
+              href="/signup"
+              className="font-medium text-[var(--color-accent)] cobalt-link"
+            >
+              Register your organization
+            </Link>
           </p>
         </div>
-
-        {/* View Switcher Pills */}
-        <div className="flex bg-neutral-100 p-1 rounded-md border border-neutral-200">
-          <Link
-            href="/login"
-            className="flex-1 py-1.5 text-xs font-mono font-medium rounded text-center transition-all bg-white text-slate-950 shadow-xs"
-          >
-            Login Portal
-          </Link>
-          <Link
-            href="/signup"
-            className="flex-1 py-1.5 text-xs font-mono font-medium rounded text-center transition-all text-slate-500 hover:text-slate-900"
-          >
-            Register Client
-          </Link>
-        </div>
-
-        {/* Error message */}
-        {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-inter p-3 rounded flex items-start gap-2.5">
-            <AlertCircle className="size-4 shrink-0 text-red-500 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Email */}
-          <div className="space-y-1">
-            <label className="block text-[10px] font-mono font-bold uppercase text-slate-600">
-              Work Email Address
-            </label>
-            <div className="relative">
-              <input
-                type="email"
-                required
-                placeholder="name@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded border border-neutral-300 bg-white pl-9 pr-3 py-2 text-xs font-inter text-slate-900 focus:border-blue-700 focus:outline-none min-h-[42px]"
-              />
-              <Mail className="absolute left-3 top-3 size-4 text-slate-400" />
-            </div>
-          </div>
-
-          {/* Password */}
-          <div className="space-y-1">
-            <label className="block text-[10px] font-mono font-bold uppercase text-slate-600">
-              System Password
-            </label>
-            <div className="relative">
-              <input
-                type="password"
-                required
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded border border-neutral-300 bg-white pl-9 pr-3 py-2 text-xs font-inter text-slate-900 focus:border-blue-700 focus:outline-none min-h-[42px]"
-              />
-              <Lock className="absolute left-3 top-3 size-4 text-slate-400" />
-            </div>
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full rounded bg-blue-700 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition shadow-xs flex items-center justify-center gap-1.5 min-h-[44px]"
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                <span>Signing In...</span>
-              </>
-            ) : (
-              <>
-                <span>Sign In to Console</span>
-                <ArrowRight className="size-3.5" />
-              </>
-            )}
-          </button>
-        </form>
-
-        {/* Bottom Link */}
-        <div className="text-center pt-2 text-xs font-inter text-slate-500">
-          Don&apos;t have an account yet?{" "}
-          <Link href="/signup" className="text-blue-700 font-semibold font-mono hover:underline">
-            Register your client account
-          </Link>
-        </div>
       </div>
-
-      {/* Bottom-left back to home navigation */}
-      <Link
-        href="/"
-        className="fixed bottom-6 left-6 flex items-center gap-2 text-xs font-mono font-semibold text-slate-700 hover:text-blue-700 bg-white border border-neutral-200 shadow-sm px-3.5 py-2.5 rounded-lg transition-all hover:border-blue-300 hover:shadow-md z-50"
-      >
-        <ArrowLeft className="size-4 text-blue-700" />
-        <span>Back to Home</span>
-      </Link>
     </div>
   );
 };

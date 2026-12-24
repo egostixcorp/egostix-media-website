@@ -2,43 +2,46 @@
 
 import React, { useState } from "react";
 import { useDashboard } from "@/components/Dashboard/DashboardContext";
-import { Shield, Globe, CheckCircle2, RefreshCw } from "lucide-react";
+import { Shield } from "lucide-react";
 
 const ServiceWebsitesTab = () => {
   const { activeClient } = useDashboard();
-  const [crmProvider, setCrmProvider] = useState("HubSpot");
+  const [crmProvider, setCrmProvider] = useState(
+    activeClient?.config?.crmProvider || "HubSpot"
+  );
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-        <div className="space-y-1">
-          <h3 className="text-lg font-mono text-slate-900 dark:text-slate-100 font-semibold flex items-center gap-2">
-            <Shield className="size-5 text-blue-700 dark:text-blue-400" />
-            AI Business Websites & Marketing Node Control
-          </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl font-inter">
-            Active web node deployment, SEO pipeline indexing, and CRM synchronization settings for {activeClient?.name}.
-          </p>
+    <div className="space-y-6 animate-in fade-in duration-200">
+      <div className="hm-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <Shield className="size-5 text-[var(--color-accent)] shrink-0" />
+          <span className="text-sm font-display font-semibold text-[var(--color-ink)]">
+            Web node: {activeClient?.name || "Organization"}
+          </span>
         </div>
-        <span className="text-xs font-mono font-bold bg-green-100 dark:bg-emerald-950/50 text-green-700 dark:text-emerald-400 border border-green-200 dark:border-emerald-900/50 px-3 py-1 rounded">
-          Node Online: 99.9% SLA
+        <span className="text-xs font-sans font-semibold bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-accent-2)]/40 px-3 py-1 rounded-[var(--radius-input)] self-start sm:self-auto">
+          Edge deployment active
         </span>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase border-b border-neutral-150 dark:border-slate-800 pb-2">
-            CRM Integration Synchronization
-          </h4>
+        <div className="hm-card p-6 space-y-4">
+          <h2 className="text-sm font-display font-semibold text-[var(--color-ink)] border-b border-[var(--color-rule)] pb-3">
+            CRM synchronization
+          </h2>
           <div className="space-y-3 text-xs">
             <div>
-              <label className="block text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-bold mb-1">
-                Active CRM Provider
+              <label
+                htmlFor="crm-provider-select"
+                className="block text-xs font-medium text-[var(--color-ink-2)] mb-1.5"
+              >
+                Active CRM provider
               </label>
               <select
+                id="crm-provider-select"
                 value={crmProvider}
                 onChange={(e) => setCrmProvider(e.target.value)}
-                className="w-full rounded border border-neutral-300 dark:border-slate-700 px-3 py-2 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs focus:border-blue-700 focus:outline-none"
+                className="hm-input w-full px-3 py-2 font-sans text-xs"
               >
                 <option value="HubSpot">HubSpot CRM</option>
                 <option value="Salesforce">Salesforce Cloud</option>
@@ -46,31 +49,37 @@ const ServiceWebsitesTab = () => {
                 <option value="Custom CRM Webhook">Custom CRM / REST Webhook</option>
               </select>
             </div>
-            <div className="p-3 bg-neutral-50 dark:bg-slate-800/60 rounded border border-neutral-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
-              <p>Active Endpoint: {crmProvider} Gateway (Online)</p>
-              <p>Last Sync Webhook: Real-time event processed</p>
+            <div className="hm-well p-3 font-mono text-xs text-[var(--color-ink-2)] space-y-1">
+              <p>Selected gateway: <strong className="text-[var(--color-ink)]">{crmProvider}</strong></p>
+              <p>Webhook pipeline: Active on form submission</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-neutral-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h4 className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100 uppercase border-b border-neutral-150 dark:border-slate-800 pb-2">
-            SEO Indexing & Sitemap Pipeline
-          </h4>
-          <div className="space-y-3 text-xs">
-            <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-mono">
-              <span>Google Search Console API</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">Synced</span>
+        <div className="hm-card p-6 space-y-4">
+          <h2 className="text-sm font-display font-semibold text-[var(--color-ink)] border-b border-[var(--color-rule)] pb-3">
+            SEO &amp; indexing pipeline
+          </h2>
+          <dl className="space-y-2.5 text-xs">
+            <div className="flex items-center justify-between text-[var(--color-ink-2)]">
+              <dt>Dynamic XML sitemap</dt>
+              <dd className="font-mono font-medium text-[var(--color-accent)]">
+                /sitemap.xml active
+              </dd>
             </div>
-            <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-mono">
-              <span>Dynamic XML Sitemap</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">Auto-Generated</span>
+            <div className="flex items-center justify-between text-[var(--color-ink-2)]">
+              <dt>Robots.txt policy</dt>
+              <dd className="font-mono font-medium text-[var(--color-accent)]">
+                /robots.txt active
+              </dd>
             </div>
-            <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-mono">
-              <span>Robots.txt Security Audit</span>
-              <span className="text-blue-700 dark:text-blue-400 font-bold">Verified</span>
+            <div className="flex items-center justify-between text-[var(--color-ink-2)]">
+              <dt>GA4 property ID</dt>
+              <dd className="font-mono font-medium text-[var(--color-muted)]">
+                {activeClient?.gaPropertyId || "Not configured"}
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
     </div>
